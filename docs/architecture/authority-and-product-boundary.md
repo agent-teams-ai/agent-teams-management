@@ -382,6 +382,267 @@ External references, rechecked 2026-12-02:
 [Keycloak organization membership](https://www.keycloak.org/docs/26.8.1/server_admin/).
 These are source-backed research inputs, not qualification evidence.
 
+### IAM implementation decision packet — 2026-12-02
+
+Status: recommended direction after the owner's delegated architecture
+review; not an accepted tactical ADR, wire contract, dependency pin or
+production admission. This refines M1/M2 and the existing OD-012 choices;
+the exact existing Platform owner remains authoritative until its reviewed
+successor. Preserve Identity D3-A and unresolved D8; do not reopen the
+18 selected IAM directions or assume their qualification.
+
+#### Keep two orthogonal products, not a new IAM super-service
+
+1. Identity owns reusable provider-neutral authentication integration and,
+   only where used, the independently deployable global-account service.
+   Keycloak owns passwords/passkeys/MFA, credential/session lifecycle and
+   supported OIDC broker/issuer behavior. Identity owns a stable AccountId,
+   explicit binding/eligibility history and independent recovery facts. A
+   third-party/self-hosted consumer may use admitted OIDC mechanisms against
+   its own issuer, without a global Agent Teams account service. Reuse
+   published Identity mechanisms; do not create a second user/password
+   platform in Management or a compulsory cloud dependency.
+2. Management owns common administrative organizations/tenants, product
+   principal mapping, membership/invitations and scoped grant/role/delegation
+   lifecycle. These are real shared domain capabilities, not just JWT helpers.
+   Common contracts are provider-neutral and usable by unrelated applications.
+   Optional OpenFGA adapter owns relationship evaluation/projection. Do not
+   require an Identity service or FGA process for every consumer: an admitted
+   single-owner local authority is enough for the selected local profile.
+3. Consumers retain resource/action ownership and receiving-side enforcement
+   (PEP). Management provides scoped decisions (PDP) and grant administration
+   (PAP); resource owners supply applicable lifecycle facts. These labels
+   explain boundaries, not mandatory process/package names. A relationship
+   check does not satisfy domain invariants, commercial eligibility, approval,
+   quota reservation or technical runtime permission. No universal gateway.
+4. Platform owns SaaS commercial/placement policy and uses the open shared
+   capabilities. Orchestrator owns Teams, Work, Runs, operational policies
+   and consumption; Runtime owns technical execution and containment.
+   Frontend owns target/session/presentation adapters; UI Foundation is
+   entirely identity- and backend-neutral. Product composition selects
+   compatible features via Get Modular; composition does not confer grants.
+
+Keep the actor categories orthogonal: authenticated account, product
+principal, workload/client identity, AgentProfile, effective subject and
+authority sponsor. A human session is not an agent credential, and a machine
+credential is not permission to impersonate a human. The product authority
+binds a delegated action to its exact subject, actor, intended scope, purpose,
+validity and revocation basis. Organization-autonomous work has a distinct
+administrator-issued basis; logout/revocation of one human must not
+indiscriminately terminate it. Existing Orchestrator Run/Runtime cutoff
+contracts own actual containment. Do not issue an IdP user or token per
+model token or per AgentProfile; reuse qualified workload identity and
+bounded run/action authority where applicable.
+
+#### Profiles and practical login path
+
+| Concern | Managed SaaS | Standalone / customer-owned server | Fully Local |
+| --- | --- | --- | --- |
+| Authentication | Managed Keycloak broker/issuer, optional qualified enterprise upstream; shared Identity account boundary | Customer-controlled trust and supported Keycloak or qualified OIDC integration; no hosted account prerequisite | Protected local single-owner enrollment, credential custody and recovery |
+| Product principal | Management binding under selected authority realm | Same applicable Management contracts/artifact with independent store and issuer | Stable local owner identity, not allow-all |
+| Authorization | PostgreSQL canonical grant facts + optional OpenFGA relationship evaluation; product PEP | Same qualified common modules with independent data/model/store | Minimal qualified local authority; no mandatory FGA |
+| Browser | Product-owned BFF and protected cookie/session boundary | Same applicable client/session mechanisms, customer target | Only explicitly qualified local Web profile |
+| Desktop/Mobile | External-browser OAuth authorization code + PKCE, qualified native custody and refresh handling | Same flow against explicit reachable customer target | Native local session/enrollment as qualified; no implicit fallback |
+| Operator / support | Scoped administrative access, audit and authority-reducing emergency path | Customer operator; no standing SaaS admin access | Local operator/owner |
+
+Start with one managed trust environment/realm and one measured authorization
+store per compatible product/authority environment, not one Keycloak realm,
+store, service or DB pool per customer, agent or plugin. Scope every object,
+query and session explicitly. Support independent customer-owned installs
+and later isolated enterprise deployments through composition. Dedicated
+realms/stores/cells are an operational isolation option after measured or
+contractual need; a realm, tenant, commercial customer and semantic
+organization are not the same resource. Never infer cross-realm identity from
+email, organization domain or display name.
+
+Keycloak organizations and broker groups can help login routing/provisioning,
+not replace canonical product membership. The documented MANAGED membership
+can delete a realm account on organization/member removal; prefer the
+already selected independently recoverable account direction and explicit
+product memberships. A corporate IdP login proving A does not automatically
+prove B's protected access; follow D3-A and qualify organization-bound
+recovery, SSO/SCIM and rehire. Ending A preserves B and historical authorship;
+rehire starts a new membership period. Do not promote simple domain-match
+authentication into product authorization.
+
+For Web, keep session custody with the actual product BFF, with qualified
+CSRF/refresh/concurrent-session behavior. Native clients use the system
+browser and PKCE, not a password-collecting embedded webview; preserve
+audience/issuer/client/target checks, secure platform storage and supported
+rotation or sender constraint. External standards provide mechanisms, not
+product decisions. A token, IdP role claim or successful token exchange is
+not proof of current Management grants. RFC 8693 / Keycloak standard token
+exchange may support a later qualified audience-bound service adapter;
+do not invent a custom STS or depend on broad impersonation. Preserve
+Dapr/workload identity and receiver checks at actual existing role boundaries.
+
+#### Decision and revocation contract, without a distributed mega-lock
+
+Prefer PostgreSQL as one canonical writer for the rich grant lifecycle and
+OpenFGA as a replaceable relationship decision adapter. OpenFGA itself can
+be a reasonable source for simple sharing tuples; that does not make it the
+right sole source for our invitations, validity, role versions, delegation,
+audit, regrant and lifecycle invariants. Do not recreate the FGA graph
+in a second SQL authorization engine. Product resource owners keep their
+own canonical lifecycle and publish scoped relationship facts; no second
+grant ledger, cross-context SQL or dual writer.
+
+Start with narrow consumer-owned ports and three semantic surfaces:
+administration (durable commands), decisions (purpose-bound typed allow,
+deny, unavailable/stale/indeterminate evidence as applicable), observations
+(scoped changes and reconciliation). Product-level resource and action
+vocabularies remain owner-defined, not arbitrary generic strings granting
+new capabilities. AuthZEN Authorization API 1.0 is worth retaining as an
+optional interoperable transport adapter; its basic boolean successful
+decision and optional context do not by themselves express all internal
+freshness, revision, admission or error semantics. Do not force it into
+internal domain types or build a second PDP/registry.
+
+For the first server slice, compare synchronous authoritative revision
+evidence plus FGA evaluation/recheck to local qualified revision-aware
+decision evidence for higher-throughput cases. Scope source revisions and
+projection progress to affected authority dependencies; a single global
+monotonic write bottleneck is not required. On grant or revoke, the owner
+commits its authoritative facts and durable publication intent atomically.
+Track relevant source/model/scope continuity before an allow may be used;
+FGA HIGHER_CONSISTENCY avoids its cache but does not prove external
+publication caught up. Provider outages, projection gaps or unresolved
+identity binding fail closed for operations that require current proof.
+
+Define the receiving operation's acceptance point, evidence validity and
+cutoff separately. A current decision is not a distributed transaction:
+revocation can race admission or an already accepted external effect.
+Require the owning command's scoped revision/authority checks and current
+last-mile authorization where its risk requires them; don't claim
+instantaneous cancellation or absolute cross-service atomicity. Retain
+existing subject-bound Run suspension, target-specific Runtime containment
+receipts and explicit unknown-effect reconciliation. A new grant is a new
+generation, not resurrection of an invalidated proof. Do not queue a stale
+allow during outage or roll back to resurrect revoked grants. Restore
+requires closed admission and reconciliation against the qualified current
+authority/model and anti-resurrection evidence.
+
+Scale through appropriate per-operation checks, scoped reads/batch queries,
+event-driven invalidation and bounded evidence only when qualified. Do not
+authorize each generated token/widget, maintain a global authorization lock,
+or cache broad rights indefinitely. Protect lists, search, counts, pagination,
+subscriptions, exports, agent context/RAG retrieval and tool results before
+disclosure; filtering after data reaches a client or model is too late.
+Keep product resource filtering in its owner and use qualified FGA check/list
+capabilities without copying the graph. Distinguish the normal UI disabled
+state from actual server enforcement. For dangerous effects/approvals and
+budget consumption, use the accepted owner-local atomic reservation/one-use
+approval and last-mile checks rather than a generic IAM decision.
+
+#### Role and extension design
+
+Versioned fixed role templates and explicit scoped action grants are the
+first slice. The product owns action meaning, grantable subsets and resource
+lifecycle; Management owns assigning/revoking these grants. An administrative
+organization role is not a Team lead role; a paid entitlement is not a role;
+a runtime technical permission is not an application resource grant.
+Custom roles, groups, explicit inheritance and enterprise federation require
+a proven use case, qualified model evolution and negative tests. Model
+changes are controlled installation composition, not permission to mutate
+a live model from an extension. Native OpenFGA modular files and immutable
+model IDs are the preferred first research route. An unknown action,
+resource, model revision or unadmitted contributor cannot widen access.
+
+#### Two critique passes and comparative choices
+
+Scores are design judgments (complexity 10 hardest, reliability/confidence
+10 strongest). LOC and engineer-days are scoped planning ranges, not measured
+effort or wall-clock promises. Estimates assume qualified shared persistence,
+OIDC, typed contracts and composition foundations; exclude generated code,
+provider binaries, migrations across already implemented products, full UI,
+full E2E and production operations. Tests are estimated separately. Do not
+sum alternative ranges or count the same slice twice.
+
+| Decision | Candidate | Reliability | Confidence | Complexity | Handwritten production TS | Focused tests TS | Engineer-days |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A: authentication | Identity integration + qualified OIDC/Keycloak, optional account service (preferred) | 9 | 9 | 5 | 800–1,800 | 500–1,200 | 3–6 |
+| A alternative | mandatory centralized account/session service for every install | 6 | 8 | 7 | 1,800–4,000 | 900–2,000 | 6–12 |
+| B: grant authority | PostgreSQL lifecycle + FGA relationship adapter, scoped revision checks (preferred) | 9 | 8 | 7 | 2,500–5,500 | 1,800–4,000 | 8–15 |
+| B alternative | FGA as sole rich-grant source; additional metadata/lifecycle coordination still needed | 6 | 7 | 6 | 1,800–4,500 | 1,500–3,000 | 6–13 |
+| B alternative | SQL-only custom ReBAC evaluation | 5 | 8 | 8 | 4,000–9,000 | 3,000–6,000 | 15–30 |
+| C: composition | optional in-process or qualified remote authority via same contract (preferred) | 9 | 8 | 6 | 900–2,000 | 600–1,500 | 4–8 |
+| C alternative | mandatory network IAM service, even local | 7 | 8 | 7 | 1,500–3,500 | 1,000–2,000 | 6–12 |
+| D: model | static reviewed product contributions + native FGA model composition (preferred) | 9 | 8 | 6 | 1,200–3,000 | 800–1,800 | 4–8 |
+| D alternative | general dynamic policy/plugin language from day one | 5 | 7 | 9 | 5,000–12,000+ | 3,000–6,000 | 20–40+ |
+
+A/C are incremental integration estimates, B is the first common
+membership/grant slice with scoped freshness, D overlaps the existing model
+composition estimate above. No exact tactical contract is accepted by this
+table. Do not spend the larger ranges before the first falsifying fixture.
+
+Critique 1 (maintenance/portability): putting identity, application grants,
+resource policy and commercial state in one service is initially convenient
+but couples all deployments and independent release owners. Separating
+mechanisms from product policy and keeping a single shared grant lifecycle
+avoids duplicated semantics. Direct OIDC mode and optional account service
+need explicit capability/identity mapping; they cannot claim identical
+account continuity. First prove equivalent applicable permission outcomes,
+not identical physical topology.
+
+Critique 2 (failure/security/scale): two stores require a real projection
+contract; cached FGA positives, delayed revoke, partial restore, cross-realm
+account linking and model rollback cannot be dismissed as infrastructure
+details. Keep current source evidence and receiving-side acceptance; choose
+a measured freshness bound only after tests. Treat high-volume authorization
+and high-risk effects as different scoped requirements, not justification
+for one universal engine or global serialization. A simple direct-grant
+use case should remain simple; add only proven role/relationship semantics.
+
+#### Decision-ready qualification order
+
+- S0: inventory actual current Platform slices and exact ownership, decide
+  whether product project lifecycle semantics are common or product-specific;
+  no duplicate materialization before explicit owner successor.
+- S1: two independent neutral consumers (document/resource app and
+  project-like fixture) install the same packed Management contract and
+  implementation. Independent OIDC trust, stable principal mapping,
+  organization/tenant, invitation, fixed role grant, protected read/mutation
+  and revoke/regrant. Prove no A/B disclosure, no implicit account deletion,
+  no user- or plugin-supplied resource identity substitution and no
+  dependency on Agent Teams product code.
+- S2: real PostgreSQL/FGA projection tests: delay publication, duplicate and
+  reorder events, provider outage, concurrent revoke/admission, model
+  activation, restore and rehire. Record which checks are authoritative,
+  bounded or unavailable; verify list/count/cursor and context disclosure
+  before data leaves the owner. No false success after a timeout.
+- S3: real Agent Teams integration with owner-specific SDKs and receiving
+  ports, same common server artifact in SaaS/self-hosted; no hosted
+  dependency in standalone. Native Fully Local protected one-owner path
+  with no enterprise infrastructure. Separate subject-bound and autonomous
+  Run scenarios and actual containment evidence, not simulated stop.
+- S4: only after first scope, measure workload isolation, batch/read
+  throughput, concentrated tenant and revocation convergence. Use measured
+  requirements to choose replica/store/realm placement and bounded freshness;
+  then consider custom roles, enterprise SSO/SCIM, external AuthZEN adapter
+  and stronger delegation profiles. Do not claim numerical SLO or 100k-agent
+  support from architecture alone.
+
+No owner escalation is necessary merely to select these conservative
+first-slice candidates; the remaining real design fork is the shared
+ProductProject lifecycle versus an Agent Teams-specific integration. Resolve
+it from the inventory and independent consumer semantics, and present
+bounded alternatives if equivalent semantics are not demonstrated. Exact
+grant topology, consistency/latency SLO, public transport, profile/package
+admission and production migration still require their owning decisions and
+executed evidence. No new production code or accepted ADR changes here.
+
+Primary-source review (2026-12-02): [RFC 9700 OAuth security BCP](https://datatracker.ietf.org/doc/html/rfc9700),
+[RFC 8252 native apps](https://datatracker.ietf.org/doc/html/rfc8252),
+[RFC 8693 token exchange](https://datatracker.ietf.org/doc/html/rfc8693),
+[Keycloak organization membership](https://www.keycloak.org/docs/latest/server_admin/),
+[Keycloak standard token exchange](https://www.keycloak.org/securing-apps/token-exchange),
+[OpenFGA source of truth](https://openfga.dev/docs/best-practices/source-of-truth),
+[query consistency](https://openfga.dev/docs/interacting/consistency),
+[modular models](https://openfga.dev/docs/modeling/modular-models),
+[immutable models](https://openfga.dev/docs/getting-started/immutable-models),
+[OpenID AuthZEN 1.0](https://openid.net/specs/authorization-api-1_0-final.html).
+Source inspection is not runtime qualification.
+
 ## 4. Commands, events, failure and revocation
 
 The receiving feature authorizes its own operation using consumer-owned

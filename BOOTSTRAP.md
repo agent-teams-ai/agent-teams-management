@@ -62,6 +62,29 @@ If policy promotion or the current trusted source is not ready, retain this
 documentation-only state and route the dependency to Central/Engineering
 Foundation instead of introducing a second Docs engine or bypass.
 
+## Portable-first Docs direction — owner-delegated simplification (2026-12-02)
+
+Use the existing [portable Docs Protocol community workflow](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/open-source-docs-protocol.md)
+for independent authoring preparation; it is separate from the managed
+Agent Teams adapter under [ADR-0043](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/decisions/0043-new-only-portable-documentation-package-boundary.md).
+[Engineering Research](https://github.com/agent-teams-ai/engineering-research)
+already has an ordinary portable setup while managed classification is pending.
+Prefer an exact released, artifact-qualified portable package with native
+lockfile, local profile and real Docs checks. The current community guide
+qualifies 0.6.2; a newer 0.7.1 artifact is a candidate, not portable
+qualification merely because it has been published. Review actual artifact,
+runtime and profile before selecting it. No managed receipt, production
+admission or required-check exemption follows from portable use.
+
+Central [#515](https://github.com/agent-teams-ai/.github/issues/515#issuecomment-7353696008)
+tracks the simplified direction, including independent version selection and
+the separation of artifact qualification from consumer-specific managed
+integration evidence. Existing managed requirements and protected checks
+remain unchanged until their owners qualify a successor. Do not create a
+new registry, global rollout lock, temporary fake qualification or bypass.
+This local environment cannot execute the supported Node 24/26 registry
+install, so no new package, lock or portable qualification is asserted here.
+
 ## First production admission
 
 Select a real bounded first capability, its public contract and independent

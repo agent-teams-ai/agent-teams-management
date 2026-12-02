@@ -145,6 +145,8 @@ with complexity/reliability/confidence in M3/M5 before owner selection.
 
 M2 additionally evaluates [modular authorization models and installation composition](../architecture/authority-and-product-boundary.md#modular-authorization-models-and-installation-composition--proposed): independent resource/action vocabularies, one writer per fact, native OpenFGA model composition, immutable model binding and controlled activation. This is a bounded research candidate, not a generic policy engine or selected wire contract.
 
+The [IAM implementation decision packet](../architecture/authority-and-product-boundary.md#iam-implementation-decision-packet--2026-12-02) refines M1/M2 with the preferred authentication/authority profiles, comparison scores, scoped implementation estimates, two critique passes and ordered S0–S4 falsifying qualification. Follow its existing owner routes; do not implement a new universal IAM service.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently
