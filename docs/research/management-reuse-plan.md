@@ -14,6 +14,11 @@ and exact decisions at their semantic owner; link them instead of duplicating.
 | M5 | Self-hosted template and plugins | Prototype default admin shell and separate SaaS shell with the same packed modules. Evaluate layout/navigation/branding, extension contributions, upgrade UX, accessibility, trust/admission and permissions. Reuse qualified Get Modular, Extension Foundation and LMU mechanisms; no new framework by default. |
 | M6 | Conformance and deployment | Qualify same packed artifacts in independent Hosts, one real protected admin vertical slice, revocation during active work, failure/restore, cloud unavailability, independent release compatibility and SaaS-only billing composition. Verify public dependency closure and single mutation authority. |
 
+The [authority and product boundary review](../architecture/authority-and-product-boundary.md)
+contains the initial M1/M2 ownership proposal, alternatives and critique,
+primary references and concrete qualification candidates. It is a proposal,
+not a tactical admission or a completed spike.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently
