@@ -53,6 +53,86 @@ is accepted; exact contracts, product assembly owner and evidence remain open.
   qualification is not real product adoption. Do not migrate Review Router,
   GetTok or other products merely to prove portability.
 
+## Client, settings and distribution boundary — proposed research refinement
+
+The client surface (Web, Desktop, Mobile, CLI) and backend deployment
+(SaaS, Standalone Self-Hosted, Fully Local) are independent axes under the
+existing [Orchestrator deployment profiles](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/architecture/deployment-profiles.md).
+Do not design a second SaaS or self-hosted frontend simply because the server
+is hosted elsewhere. This is a proposed M3–M6 refinement, not a selected
+renderer, new repository authorization, production implementation or added
+qualified profile.
+
+### Candidate ownership
+
+| Boundary | Proposed responsibility |
+| --- | --- |
+| Management | Product-neutral administration SDK/contracts, optional headless member/role/settings behavior and renderer-specific reusable admin UI; no Agent Teams shell or Workspace domain |
+| Orchestrator / Runtime / Identity | Owner public contracts, SDKs and qualified mechanisms; Orchestrator remains headless, no renderer dependency |
+| Open Agent Teams clients (working name agent-teams-clients) | Product-owned Workspace and orchestration feature UI, client Target selection/session adapter, local presentation state, reusable Agent Teams shell and Web/Desktop/Mobile entrypoints as qualified; consumes Management and owner SDKs |
+| Commercial Platform | SaaS-only billing, entitlement and managed-service UI contributions; composes the open shell and common modules without requiring private imports from open packages |
+| Open Agent Teams distribution (working name agent-teams-self-hosted or agent-teams-distribution) | Exact compatible release manifest, installation, configuration, packaging and product E2E; serves/packages the common Web artifact or a reproducible composition of the same public packages; no second frontend source or second business owner |
+| Neutral UI foundation (candidate only) | Design tokens, accessible low-level widgets and reusable interaction mechanisms when justified across products; compare existing libraries first, no product screens or universal renderer |
+
+The product-specific clients and distribution are distinct responsibilities,
+not a requirement for two new repositories immediately. Compare one cohesive
+product workspace with separate client/distribution owners when release
+cadence, toolchains, permissions or deployment warrant separation. Preserve
+the existing CLI and SDK ownership; this is not a request to migrate legacy
+desktop or move an accepted CLI. Do not put product-specific UI or a catch-all
+component collection in neutral Management. Generic widgets must not depend
+on Management business models; shared domain-specific views stay with their
+semantic owner or the consuming product's presentation package.
+
+Use one open Web application base for managed and standalone composition.
+Desktop may reuse the same browser-compatible presentation when its renderer
+and privilege profile qualify. Native mobile may reuse owner SDKs, headless
+interaction/state, action semantics, design tokens and assets, while having
+its own mobile rendering/navigation and platform adapters. Sharing one
+rendered component implementation across all targets is not a requirement
+where it weakens accessibility, native UX, security or portability. No
+frontend framework, state library, mandatory BFF, micro-frontend or plugin
+renderer is selected here. Use existing headless/custom UI research at
+[LMU](https://github.com/agent-teams-ai/live-module-updates/blob/main/docs/architecture/headless-plugins-and-ui.md).
+
+### Settings have different authoritative owners
+
+| Scope | Authority and storage |
+| --- | --- |
+| Installation/operator configuration (storage, placement, secret refs, provider setup, upgrade and recovery) | Actual deployment/installation owner; SaaS operator or customer operator, not arbitrary client or Management as universal installer |
+| Organization/tenant membership, roles and access settings | Management authority in the selected target, persisted by backend; server permission checks |
+| Agent/team/project policy, operational budget and tools | Relevant Orchestrator/Runtime/product owner; server state, not a client-side policy copy |
+| Commercial plan/billing settings | Platform only |
+| Synchronized user preferences (where declared) | Explicit user-preference owner scoped to account/target as applicable; no implicit cross-installation sync |
+| Device/client-local preferences (theme override, window layout, local keybindings, selected target, notification permission) | Client/device owner; credentials in qualified secure storage, not a shared settings record |
+
+One Settings UI can compose these owner APIs and local preferences, label
+the affected scope, and expose permitted contributions. Server-managed
+settings changed through Web, Desktop or Mobile affect the same selected
+target; client-local preferences do not mutate server state. Capability
+availability and UI visibility are not authorization. Bind each session,
+request, query cache, event subscription and local draft to the explicit
+target and authorized scope; switching or logging out clears/isolate
+affected state. Never silently fall back from an unavailable remote
+server to another server or local authority. Mobile access to a private
+self-hosted network requires a supported reachable endpoint and configured
+trust, not mandatory SaaS connectivity. Use owner-defined offline behavior;
+do not queue or replay protected settings under stale authority.
+
+### Qualification additions (M3–M6)
+
+Compare same packed admin UI/SDK in SaaS and standalone Web compositions,
+a standalone neutral app without Agent Teams types, and an actual supported
+Desktop renderer; test mobile headless/native presentation separately.
+Test one server setting changed in one client and read in another, a local
+preference that remains local, unauthorized admin mutations, isolated
+target-switch state, unavailable cloud, and SaaS billing absent from
+standalone. Test configurable navigation/branding without forking common
+features, accessibility, and package dependency closure. Record actual
+renderer/host compatibility and qualification separately from planned reuse.
+Evaluate exact repository/package split, existing UI libraries and scoped LOC
+with complexity/reliability/confidence in M3/M5 before owner selection.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently
