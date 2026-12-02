@@ -53,31 +53,33 @@ is accepted; exact contracts, product assembly owner and evidence remain open.
   qualification is not real product adoption. Do not migrate Review Router,
   GetTok or other products merely to prove portability.
 
-## Client, settings and distribution boundary — proposed research refinement
+## Client, settings and distribution boundary
 
 The client surface (Web, Desktop, Mobile, CLI) and backend deployment
 (SaaS, Standalone Self-Hosted, Fully Local) are independent axes under the
 existing [Orchestrator deployment profiles](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/main/docs/architecture/deployment-profiles.md).
 Do not design a second SaaS or self-hosted frontend simply because the server
-is hosted elsewhere. This is a proposed M3–M6 refinement, not a selected
-renderer, new repository authorization, production implementation or added
-qualified profile.
+is hosted elsewhere. The owner selected the separate `agent-teams-frontend`
+and `ui-foundation` boundaries on 2026-12-02; see the [vision](../architecture/vision.md#owner-selected-frontend-repository-boundaries-2026-12-02).
+The remaining M3–M6 details are research, not a selected renderer, new
+repository authorization, production implementation or qualified profile.
 
-### Candidate ownership
+### Ownership and remaining research
 
-| Boundary | Proposed responsibility |
+| Boundary | Responsibility |
 | --- | --- |
 | Management | Product-neutral administration SDK/contracts, optional headless member/role/settings behavior and renderer-specific reusable admin UI; no Agent Teams shell or Workspace domain |
 | Orchestrator / Runtime / Identity | Owner public contracts, SDKs and qualified mechanisms; Orchestrator remains headless, no renderer dependency |
-| Open Agent Teams clients (working name agent-teams-clients) | Product-owned Workspace and orchestration feature UI, client Target selection/session adapter, local presentation state, reusable Agent Teams shell and Web/Desktop/Mobile entrypoints as qualified; consumes Management and owner SDKs |
+| Open Agent Teams Frontend (`agent-teams-frontend`, owner-selected) | Product-owned Workspace and orchestration feature UI, client Target selection/session adapter, local presentation state, reusable Agent Teams shell and Web/Desktop/Mobile entrypoints as qualified; consumes Management and owner SDKs |
 | Commercial Platform | SaaS-only billing, entitlement and managed-service UI contributions; composes the open shell and common modules without requiring private imports from open packages |
 | Open Agent Teams distribution (working name agent-teams-self-hosted or agent-teams-distribution) | Exact compatible release manifest, installation, configuration, packaging and product E2E; serves/packages the common Web artifact or a reproducible composition of the same public packages; no second frontend source or second business owner |
-| Neutral UI foundation (candidate only) | Design tokens, accessible low-level widgets and reusable interaction mechanisms when justified across products; compare existing libraries first, no product screens or universal renderer |
+| Independent UI Foundation (`ui-foundation`, owner-selected) | Design tokens, accessible low-level widgets and reusable interaction mechanisms for independent consumers; compare existing libraries first, no product screens, mandatory Agent Teams dependency or universal renderer |
 
-The product-specific clients and distribution are distinct responsibilities,
-not a requirement for two new repositories immediately. Compare one cohesive
-product workspace with separate client/distribution owners when release
-cadence, toolchains, permissions or deployment warrant separation. Preserve
+The product frontend and neutral UI foundation are separate selected repository
+boundaries. Product distribution is a distinct responsibility, with its exact
+repository/name still proposed. Creating or admitting these repositories is
+separate work. Do not reopen the selected frontend/foundation separation
+merely to reduce repository count. Preserve
 the existing CLI and SDK ownership; this is not a request to migrate legacy
 desktop or move an accepted CLI. Do not put product-specific UI or a catch-all
 component collection in neutral Management. Generic widgets must not depend
@@ -121,7 +123,12 @@ do not queue or replay protected settings under stale authority.
 
 ### Qualification additions (M3–M6)
 
-Compare same packed admin UI/SDK in SaaS and standalone Web compositions,
+Qualify selectively consumable UI Foundation artifacts in at least two
+independently wired consumers, including a neutral application without any
+Agent Teams or Management dependency. Compare actual framework and renderer
+profiles, accessible interaction and independent packaging; do not claim
+portable rendering from headless tests alone. Compare same packed admin UI/SDK
+in SaaS and standalone Web compositions,
 a standalone neutral app without Agent Teams types, and an actual supported
 Desktop renderer; test mobile headless/native presentation separately.
 Test one server setting changed in one client and read in another, a local
@@ -130,7 +137,7 @@ target-switch state, unavailable cloud, and SaaS billing absent from
 standalone. Test configurable navigation/branding without forking common
 features, accessibility, and package dependency closure. Record actual
 renderer/host compatibility and qualification separately from planned reuse.
-Evaluate exact repository/package split, existing UI libraries and scoped LOC
+Evaluate exact package split, distribution placement, existing UI libraries and scoped LOC
 with complexity/reliability/confidence in M3/M5 before owner selection.
 
 ## Sequence

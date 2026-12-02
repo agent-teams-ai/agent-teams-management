@@ -77,7 +77,8 @@ Agent Teams-specific database model into their dependency closure.
 | --- | --- | --- |
 | Neutral Management | Cohesive common administration semantics: authority-realm principal bindings, explicit membership/invitations, scoped grants/roles/delegation/revocation, applicable administrative owner and tenancy lifecycle, their durable state, SDKs and optional UI | Agent Teams Team/Task/Run/AgentProfile or product-specific project lifecycle, billing, provider execution, product placement, universal policy language |
 | Consumer contract and adapters | Feature-owned action/resource vocabulary, scope bindings, business restrictions, product-specific administration and UI contributions | A second common membership/grant ledger, or a bypass of server-side authorization |
-| Product distribution/composition | Final application, host/route wiring, release compatibility, selected infra, install/update/backup documentation, default admin/Workspace UI shell and configuration | Copies of feature UI, domain state, a duplicate Orchestrator or management implementation |
+| Product frontend | Agent Teams Workspace, shared product UI and Web/Desktop/Mobile shells | Backend business state, duplicated neutral administration features or commercial-only policy |
+| Product distribution/composition | Final release composition, compatible artifacts, selected infrastructure, install/update/backup and deployment configuration | A second frontend source tree, copies of domain state or a duplicate Orchestrator or Management implementation |
 
 Management may own a real shared domain where its semantics are genuinely
 the same, not just helpers. A consumer supplies opaque typed resource/scope
@@ -108,14 +109,12 @@ working name `agent-teams-self-hosted` (or a wider product distribution
 repository if the same owner also assembles Fully Local clients). This is a
 proposed boundary/name, not authorization to create or rename a repository.
 Reuse the existing client and deployment-profile decisions before selecting
-the exact path. It owns the supported product shell, Agent Teams-specific
-module wiring, default self-hosted setup, exact compatible release manifest,
-installation, upgrades, and end-to-end product integration. It consumes
-published compatible artifacts from Management, Orchestrator, Runtime and
-applicable independent foundations. It may compose a Web UI and deployment
-templates (server Compose/Kubernetes and native profiles as selected), but
-does not implement those products' domain logic or keep a second frontend
-codebase. Native Fully Local remains separately qualified; no mandatory
+the exact path. It owns default self-hosted setup, exact compatible release
+manifest, deployment wiring, installation, upgrades and product E2E. It
+packages the common Web artifact or reproducibly composes the same public
+frontend modules owned by Agent Teams Frontend. It consumes compatible
+Management, Orchestrator, Runtime and foundation artifacts, but does not
+implement a second frontend shell or those products' domain logic. Native Fully Local remains separately qualified; no mandatory
 enterprise IAM or cloud fallback.
 
 Commercial Platform composes the same feature-level UI and public client
@@ -144,6 +143,41 @@ Keep the existing `agent-teams-management` repository identity for now.
 A neutral public name (e.g. `management-foundation`) and namespace may be
 evaluated before first public release. No rename, license selection,
 package identity or frontend technology is decided by this direction.
+
+### Owner-selected frontend repository boundaries (2026-12-02)
+
+The owner selects `agent-teams-frontend` (replacing the earlier working name
+`agent-teams-clients`) and a separate, product-neutral `ui-foundation`.
+The repository boundaries are strategic decisions; neither new repository is
+created or admitted by this record.
+
+- **UI Foundation:** independent reusable presentation primitives, accessible
+  interaction behavior, design tokens and compatible renderer adapters.
+  Consumers can select only the packages they need. No dependency on Agent
+  Teams, Management, a specific product backend, business entities or private
+  packages. Prefer qualified existing libraries; do not recreate a general
+  component framework or universal renderer.
+- **Management:** common administration semantics, SDKs, optional headless
+  interaction logic and compatible functional admin UI modules, using UI
+  Foundation where appropriate. Do not absorb generic widgets or Agent Teams
+  Workspace screens.
+- **Agent Teams Frontend:** product-owned shared feature UI and client logic,
+  Workspace, target selection and Web/Desktop/Mobile application shells.
+  Consume public owner SDKs and the optional neutral UI/Management modules;
+  backend products do not import the frontend. One shared Web source base for
+  managed and standalone; desktop/mobile rendering and native privileges have
+  separate compatibility evidence. Keep CLI ownership unchanged.
+- **Platform:** commercial UI contributions and SaaS composition; never fork
+  common frontend features. The self-hosted distribution packages the common
+  frontend and selected compatible backend artifacts; it does not own another
+  product UI.
+
+The exact package graph, existing UI libraries, renderer(s), design system,
+navigation/extension contracts and distribution name remain M3–M6 research.
+Qualify the same neutral artifact in independent consumers with no Agent Teams
+dependency and prove actual supported renderer compatibility; a common
+headless contract does not imply a shared binary or identical native rendering.
+See the [client and settings research refinement](../research/management-reuse-plan.md#client-settings-and-distribution-boundary).
 
 ## Authentication and authority
 
