@@ -11,6 +11,13 @@ and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/d
   published artifacts, admin UI and examples must not require Agent Teams
   product types, branding, hosted endpoints or business policy. Agent Teams
   integrations and final product composition belong to the consuming owners.
+- Use [UI Foundation](https://github.com/agent-teams-ai/ui-foundation) for
+  qualified neutral presentation mechanisms; keep administration-specific
+  UI and headless behavior here. [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
+  consumes these optional surfaces; no product shell or reverse dependency.
+- Follow [BOOTSTRAP](BOOTSTRAP.md) for managed Docs adoption. Never install
+  an ineligible cohort, copy another consumer's receipt or report admission
+  before owner-local and central evidence.
 - No duplicate SaaS/self-hosted common frontend, SDK, logic, modules or
   authority store. One semantic owner per capability. Other applications may
   use only the applicable modules without importing unrelated features.

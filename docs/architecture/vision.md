@@ -148,10 +148,11 @@ package identity or frontend technology is decided by this direction.
 
 The owner selects `agent-teams-frontend` (replacing the earlier working name
 `agent-teams-clients`) and a separate, product-neutral `ui-foundation`.
-The repository boundaries are strategic decisions; neither new repository is
-created or admitted by this record.
+The repository boundaries are strategic decisions. Both public repositories
+now exist and contain their own initial documentation; neither is admitted or
+qualified for production by this record.
 
-- **UI Foundation:** independent reusable presentation primitives, accessible
+- [**UI Foundation**](https://github.com/agent-teams-ai/ui-foundation/blob/main/docs/architecture/vision.md): independent reusable presentation primitives, accessible
   interaction behavior, design tokens and compatible renderer adapters.
   Consumers can select only the packages they need. No dependency on Agent
   Teams, Management, a specific product backend, business entities or private
@@ -161,7 +162,7 @@ created or admitted by this record.
   interaction logic and compatible functional admin UI modules, using UI
   Foundation where appropriate. Do not absorb generic widgets or Agent Teams
   Workspace screens.
-- **Agent Teams Frontend:** product-owned shared feature UI and client logic,
+- [**Agent Teams Frontend**](https://github.com/agent-teams-ai/agent-teams-frontend/blob/main/docs/architecture/vision.md): product-owned shared feature UI and client logic,
   Workspace, target selection and Web/Desktop/Mobile application shells.
   Consume public owner SDKs and the optional neutral UI/Management modules;
   backend products do not import the frontend. One shared Web source base for

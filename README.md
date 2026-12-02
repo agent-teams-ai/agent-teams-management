@@ -23,6 +23,12 @@ The Agent Teams integration uses the following product boundaries:
   Runs, operational policies and consumption governance.
 - **Runtime:** provider execution, technical permissions and containment.
 - **Identity:** account identity and authentication integration.
+- [UI Foundation](https://github.com/agent-teams-ai/ui-foundation): neutral UI
+  primitives and optional renderer adapters; Management consumes only the
+  relevant qualified packages.
+- [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend):
+  product Web/Desktop/Mobile clients, Workspace and host composition; consumes
+  Management SDK and functional admin UI without a reverse dependency.
 
 Managed and self-hosted compositions should reuse the same open modules,
 contracts, SDKs, headless client logic and compatible administrative UI.
@@ -37,6 +43,7 @@ only SaaS-specific capabilities. Neither shell defines a second authority.
 - [Authority and product boundary review (proposed)](docs/architecture/authority-and-product-boundary.md)
 - [Research and qualification plan](docs/research/management-reuse-plan.md)
 - [Agent instructions](AGENTS.md)
+- [Repository bootstrap and Docs Protocol](BOOTSTRAP.md)
 - [Organization engineering rules](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md)
 - [Organization ecosystem vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md)
 

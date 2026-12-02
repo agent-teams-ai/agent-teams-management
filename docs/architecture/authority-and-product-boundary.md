@@ -177,6 +177,111 @@ provider failure, regrant, model upgrade and restored backups. Avoid a second
 full authorization implementation in SQL; authoritative lifecycle/revision
 checks complement the graph rather than creating a competing graph.
 
+### Authority contract refinement — proposed qualification, not a frozen API
+
+The neutral authority layer is not an all-application policy service. Prefer
+one reusable typed authority implementation and an optional server adapter;
+a consumer owns the protected feature, object identity, resource lifecycle and
+action vocabulary. The same implementation can be wired locally or through a
+qualified remote boundary. Keep Management's public contract independent of
+Keycloak claims, FGA relation names, HTTP/session transports and Agent Teams
+types. Do not introduce another IAM repository or universal gateway.
+
+| Owner | Contract responsibility | Explicit exclusion |
+| --- | --- | --- |
+| Identity | Verified account and issuer-subject binding, authentication/session facts, OIDC/IdP adapters and supported lifecycle | Product organization membership, project role or subscription permission |
+| Management | Authority realm, product-principal/membership/grant/role lifecycle, canonical durable facts and evaluated scoped decision evidence; OpenFGA adapter where applicable | Commercial eligibility, runtime containment, product action semantics |
+| Product feature | Validates existence, scope binding, operation-specific invariants and current required authority; owns command acceptance | Raw client claims, independent role/grant ledger, provider admin credentials |
+| Platform | Commercial entitlements, applicable billing restrictions and managed placement | General product permission or automatic ownership via payment |
+| Runtime | Admitted workload/operation identity, technical permissions, custody, cutoff and containment evidence | Human SSO, organization membership or product permission source |
+| Frontend | Selected target, appropriate session adapter, client state and permitted presentation | Authorization authority, direct FGA/IdP administration, private Platform dependencies |
+| UI Foundation | Neutral accessible interaction and presentation | Identity, permission evaluation or backend data |
+
+Use [Frontend architecture](https://github.com/agent-teams-ai/agent-teams-frontend/blob/main/docs/architecture/vision.md)
+for client/target/session responsibility and [UI Foundation](https://github.com/agent-teams-ai/ui-foundation/blob/main/docs/architecture/vision.md)
+for neutral UI. Optional Management admin views consume the same public
+commands/queries as other clients; a hidden/disabled control is not security.
+
+The key invariant is independent identity and authority lifecycles. A verified
+OIDC issuer/subject is an external identity binding, not a business identifier.
+A Management product principal belongs to a configured authority realm and is
+linked explicitly to an admitted identity; one account can have independent
+memberships in A and B. Removing A membership, changing a corporate IdP or
+retiring a project must not silently delete the account or B grants. Product
+resource identifiers are owner-defined and scoped; do not infer a tenant from
+an untrusted header or an email domain. Invitation acceptance and account
+linking are separate lifecycle operations. Authentication by a workload is
+not delegation from a human. Preserve the existing distinction between
+authenticated actor, effective subject, organization-autonomous authority
+and target-bound workload. Product role presets may compose fixed capabilities
+but a role label is never a cross-product universal permission.
+
+A candidate neutral port separates decision, administration and observation
+surfaces:
+
+- Administration owns typed invite, membership and grant commands, expected
+  revision and idempotent durable outcomes. Only admitted admin capabilities
+  can change them; no UI or product writes OpenFGA relationships directly.
+- Decision receives trusted caller/actor and subject binding, authority realm,
+  exact scope/resource, owner action, required freshness and purpose. It returns
+  a typed allow, deny or indeterminate outcome, bounded evidence of the
+  evaluated scope/model/fact revision and validity, without exposing unrelated
+  tuple graphs. The consumer interprets only qualified decision evidence;
+  provider errors and unknown state cannot become allow.
+- Observation supplies a scoped, revisioned change/reconciliation contract
+  for affected readers. Not a second permission ledger or a broad subscription
+  revealing all tenants. Define cursor/reset and recovery semantics before
+  freezing a wire format.
+
+For the first server profile, evaluate the existing selected PostgreSQL
+canonical facts + OpenFGA projection approach. The authoritative owner
+commits fact changes and the durable publication intent together. Projection
+is idempotent and reconciled against the expected source revision/model/scope;
+a successful provider write or a cache bypass alone does not prove source
+freshness. Compare bounded synchronous decision plus source revision fencing
+against qualified revision-aware local decisions for high-volume operations.
+Do not implement a second graph evaluator, full SQL copy, per-request
+global lock or a global monotonically incremented hot-row requirement.
+Partition ownership and revisions by the authority scope whose changes
+actually affect the decision; only measure/qualify wider dependencies when
+hierarchy or shared grants require them. The profile defines how it proves
+all relevant dependencies. A revocation/admission race is settled by the
+receiving owner's accepted command/cutoff contract; a previous allow is not
+an indefinite lease. Do not claim atomicity between independent stores or
+immediate cancellation of a prior external effect. Where freshness is required
+and cannot be established, fail closed; restore/rebuild remains closed until
+the correct model, facts and relevant revisions are reconciled.
+
+Start with ordinary role/membership and scope checks at admission, a bounded
+agent action and its receiver-side recheck, not a network authorization call
+for every rendered widget or generated token. Query/list/realtime authorization
+must precede disclosure, including counts and cursors. Evaluate provider batch
+or list queries, bounded request-level reuse, and safe typed decision evidence
+before introducing another cache service. Explicitly qualify grant and
+revocation latency, peak checks, hot tenant contention, provider/replica failure,
+projection lag and rebuild. Do not select numeric SLOs, broad caching or fail-open
+behavior from assumptions about 100k agents. Fully Local may use a minimal
+single-owner authority under the same applicable contract with no compulsory
+Keycloak/OpenFGA/cloud dependency; prove local enrollment, recovery and
+independent target isolation. Enterprise custom roles, federated SSO/SCIM,
+multi-region and store-per-tenant remain measured expansion, not baseline
+requirements.
+
+First useful qualification: two independently wired authority consumers using
+the same packed applicable neutral implementation. Use one generic document
+application and one product-like project fixture with different resource/action
+vocabularies; neither needs live paid models. Establish two independent
+organizations, invite, grant scoped access, read/mutate, revoke/regrant, then
+replay duplicate/out-of-order projection, interrupt provider/publication,
+restart/rebuild, switch model/target and check deny/indeterminate behavior.
+Verify no A-to-B disclosure, scope confusion, stale allow for a protected
+mutation, or forged UI capability acceptance. Later actual Agent Teams
+integration must qualify its own OD-012, ADR-0079/0080 and Runtime custody
+contracts, including subject-bound vs organization-autonomous continuation.
+Do not treat fixture success as production approval. Use existing
+conformance tools and owner-local deterministic fixtures; no new manager
+or mandatory microservice.
+
 ## 4. Commands, events, failure and revocation
 
 The receiving feature authorizes its own operation using consumer-owned
@@ -323,3 +428,4 @@ Primary external references checked 2026-12-02, not runtime qualification:
 - [OpenFGA immutable models](https://openfga.dev/docs/getting-started/immutable-models)
 - [OpenFGA source of truth](https://openfga.dev/docs/best-practices/source-of-truth)
 - [IETF RFC 9700](https://datatracker.ietf.org/doc/html/rfc9700/)
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)

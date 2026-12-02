@@ -76,9 +76,12 @@ repository authorization, production implementation or qualified profile.
 | Independent UI Foundation (`ui-foundation`, owner-selected) | Design tokens, accessible low-level widgets and reusable interaction mechanisms for independent consumers; compare existing libraries first, no product screens, mandatory Agent Teams dependency or universal renderer |
 
 The product frontend and neutral UI foundation are separate selected repository
-boundaries. Product distribution is a distinct responsibility, with its exact
-repository/name still proposed. Creating or admitting these repositories is
-separate work. Do not reopen the selected frontend/foundation separation
+boundaries. Their owners now maintain [Frontend research](https://github.com/agent-teams-ai/agent-teams-frontend/blob/main/docs/research/frontend-plan.md)
+and [UI Foundation research](https://github.com/agent-teams-ai/ui-foundation/blob/main/docs/research/ui-foundation-plan.md).
+Keep product shell/renderer research with Frontend, neutral primitive research
+with UI Foundation, and authority/functional admin reuse with Management. Product distribution is a distinct responsibility, with its exact
+repository/name still proposed. Both public repositories have an initial documentation checkpoint; package and
+Docs Protocol admission remain separate work. Do not reopen the selected frontend/foundation separation
 merely to reduce repository count. Preserve
 the existing CLI and SDK ownership; this is not a request to migrate legacy
 desktop or move an accepted CLI. Do not put product-specific UI or a catch-all
