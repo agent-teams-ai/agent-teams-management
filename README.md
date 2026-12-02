@@ -60,3 +60,9 @@ Production bootstrap must follow the organization
 [new repository admission policy](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap).
 Do not treat this documentation checkpoint as completed admission, a license
 selection, a stable public API or an implementation assignment.
+
+## Paradev implementation reference (2026-12-02; advisory)
+
+[Central source-pinned research dossier](https://github.com/agent-teams-ai/engineering-research/blob/bac02d07ee3bce3a0b4b2efd318ce0510c9597e7/docs/competitors/competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) (PD-04–06/09/11/15/16). Remote-host and installation UX, operational visibility, administration and cross-device access. Compare existing product-neutral Management and independent end-user client boundaries; do not introduce a mandatory process, provider or UI stack.
+
+Reference only: inspected source and documented claims, no executed competitor benchmark or adoption. Reconcile current owner evidence, existing contracts and counterexamples before considering a change; no new implementation is authorized by this link.
