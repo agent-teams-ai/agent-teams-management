@@ -282,6 +282,106 @@ Do not treat fixture success as production approval. Use existing
 conformance tools and owner-local deterministic fixtures; no new manager
 or mandatory microservice.
 
+### Modular authorization models and installation composition — proposed
+
+OpenFGA already supports modular model files and immutable compiled model
+versions. Prefer evaluating that native composition mechanism rather than
+building a second policy DSL, model registry or graph evaluator. The neutral
+Management authority contract must not expose FGA object type names or require
+an Agent Teams model. Distinguish an authorization model from a Get Modular
+composition plan: the former defines relationship semantics, the latter wires
+qualified implementations; neither grants access on its own.
+
+| Owner | Model/authority contribution |
+| --- | --- |
+| Management | Neutral membership, scoped grant, role assignment and delegation semantics; canonical grant lifecycle, revision evidence, optional FGA adapter and shared model fragments |
+| Consuming feature/product | Typed resource/action vocabulary, allowed grantability, resource existence and lifecycle facts, local operation invariants; its own reviewed authorization model fragment where needed |
+| Deployment/authority composition owner | Explicit compatible contributor set, model assembly, validation, store/model binding and controlled activation; no separate product grant ledger |
+| Identity | Verified principal/session/issuer bindings; no automatic translation of realm or corporate groups into product grants |
+| Frontend/extension host | Authorized commands and views; no graph writer, policy activation authority or permission widening |
+
+In a first profile, compose a small explicitly reviewed model per authority
+environment/compatible product composition, not one enormous global model for
+all independent consumers. Management may contribute common definitions and
+an optional role-administration UI; Agent Teams can contribute project/team
+resource and action definitions through its owning product adapters.
+An unrelated application can contribute documents/folders or another resource
+model without importing Agent Teams types. Do not create one FGA store per
+tenant or per installed plugin by default. Measure scope and workload
+isolation before changing physical placement.
+
+Each fact has one writer. Management's PostgreSQL owns rich membership/grant
+facts, including role version, scope, validity, lifecycle and audit history.
+The product owns its resource and relationship lifecycle; its reviewed
+projection contribution cannot create a grant outside that lifecycle or
+assert a resource owned by another product. Both may publish their own
+facts to an authority projection under an explicitly qualified ownership
+and reconciliation contract. The model does not become a second mutable
+business database. OpenFGA permits direct authoritative storage for some
+simple fine-grained sharing or role relations, but that alternative does not
+fit the currently selected rich grant lifecycle unless a future narrowly
+scoped decision establishes different semantics and a single writer.
+Do not duplicate authorization graphs in SQL merely to avoid an FGA check.
+
+Start with fixed versioned role templates over owner-defined actions. A role
+assignment is a scoped, revocable record, not a mutable global permission
+label. Evaluate explicitly allowed inheritance only where the relevant
+product semantics require it. A semantic department, Team membership or
+subscription never creates grants implicitly. Add customer-customizable
+roles only after defining grantable capabilities and migration/revocation
+behavior. Keep runtime safety, current resource status, approvals and
+consumption reservations at their owners. Authorization is a necessary
+input, not sufficient proof that an operation is admissible.
+
+Model contributions from installed extensions are not authority to edit a live
+graph or activate a new model. Start with statically composed first-party
+reviewed contributors; a later third-party contribution requires separate
+admission, scope restrictions, explicit operator authorization, qualified
+model migration and independent negative tests. Host UI/manifest permissions
+must be checked again by the receiving feature. Avoid automatic permission
+expansion after installing, updating or replacing a module.
+
+Prefer pinning the immutable OpenFGA authorization model ID and store in each
+qualified composition. An upgrade proposes and validates a successor model,
+checks relevant fact/tuple compatibility and migration, and activates it only
+under the current authority owner's reviewed contract. Where applicable,
+compare old/new decisions in shadow mode without granting from the shadow
+result. Preserve intended denial and revocation under model evolution and
+restore; do not roll back to an old model if that reintroduces revoked
+authority. No use of implicit latest, no automatic activation from a plugin
+manifest, and no unqualified live model replacement.
+
+Compare three bounded first-slice alternatives; complexity 10 = hardest,
+reliability/confidence 10 = strongest. Handwritten production TS estimates
+cover model/adapter composition and versioned role mapping only, assuming the
+common grant ledger and owner SDKs exist; exclude FGA binaries, UI, generated
+code, infrastructure, full migrations and tests. Confidence in LOC is low.
+
+| Alternative | Complexity | Expected reliability | Confidence | Incremental production LOC |
+| --- | ---: | ---: | ---: | ---: |
+| Single Agent Teams-specific model baked into neutral Management | 4 | 5 | 8 | 700–1,500 |
+| Explicit product-owned fragments, native FGA modular model and reviewed composition (preferred research candidate) | 6 | 9 | 8 | 1,200–3,000 |
+| Dynamic generic policy/compiler/plugin platform before actual product needs | 9 | 5 | 4 | 5,000–12,000+ |
+
+Critique: native modular models solve source ownership, not independent
+runtime authorization or rollout consistency; the final activated model still
+needs exact compatibility and qualified source freshness. A neutral contract
+cannot erase different business resource semantics. Restrict the first slice
+to two independently wired consumers with differing resource types and one
+real protected operation each. Prove the same common artifact; verify model
+version changes, deliberate missing/unknown capabilities, grant/revoke races,
+cross-tenant and cross-consumer isolation, scoped list disclosure, no stale
+allow after a required recheck, and no extra grant from a role/extension
+upgrade. No new policy engine or all-product adoption prerequisite.
+
+External references, rechecked 2026-12-02:
+[OpenFGA modular models](https://openfga.dev/docs/modeling/modular-models),
+[immutable model IDs](https://openfga.dev/docs/getting-started/immutable-models),
+[source-of-truth tradeoffs](https://openfga.dev/docs/best-practices/source-of-truth),
+[query consistency](https://openfga.dev/docs/interacting/consistency),
+[Keycloak organization membership](https://www.keycloak.org/docs/26.8.1/server_admin/).
+These are source-backed research inputs, not qualification evidence.
+
 ## 4. Commands, events, failure and revocation
 
 The receiving feature authorizes its own operation using consumer-owned
