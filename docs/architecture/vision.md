@@ -122,7 +122,10 @@ no universal renderer or custom plugin framework by default.
 
 ## Research and reconciliation
 
-See [research and qualification plan](../research/management-reuse-plan.md).
+See [authority and product boundary review](authority-and-product-boundary.md) for the
+proposed current-to-target ownership matrix, IAM and lifecycle decisions. See
+[research and qualification plan](../research/management-reuse-plan.md) for
+qualification work.
 
 - [Platform ADR-0007](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/decisions/0007-platform-strategic-context-map-and-first-project-management-slice.md)
 - [Platform-Orchestrator boundary](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-boundary.md)
