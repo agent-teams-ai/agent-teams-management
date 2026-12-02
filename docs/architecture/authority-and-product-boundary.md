@@ -643,6 +643,56 @@ Primary-source review (2026-12-02): [RFC 9700 OAuth security BCP](https://datatr
 [OpenID AuthZEN 1.0](https://openid.net/specs/authorization-api-1_0-final.html).
 Source inspection is not runtime qualification.
 
+#### ProductProject: concrete boundary review of the existing first slice
+
+Source inspection at [Platform main 3fcfb91](https://github.com/agent-teams-ai/agent-teams-platform/tree/3fcfb91afdf6a66967f1130887fe2279af601576/packages/contexts/project-management/src/features/managed-project-scope-admission)
+confirms a real, already-admitted owner boundary, not an empty placeholder.
+The 34-line `domain/product-project.ts` defines stable identity and terminal
+retirement; the 134-line `application/create-product-project.ts` combines
+that identity with a specific Orchestrator scope-preparation operation,
+commercial authority port, idempotent receipt, initial denied admission and
+outbox in one owner-local creation commit. Its separate ports already
+distinguish tenant authority, product project creation, commercial authority
+and orchestration scope admission. This is evidence for a portable integration
+seam, not evidence that all project domains share the same lifecycle.
+
+The preferred boundary is therefore **common neutral administration in
+Management; Agent Teams-specific ProductProject lifecycle in an open,
+product-owned administration/integration package if the managed/standalone
+semantics are identical**. Do not force every independent Management
+consumer to create ProductProject or depend on Orchestrator. Platform can
+provide commercial/placement restrictions through the admitted port;
+standalone supplies its applicable independent product authority, without
+a commercial dependency or an allow-all substitute for required controls.
+Keep the five-record atomic creation and existing recovery semantics in one
+owner. Orchestrator retains its separate realized scope authority. A thin
+distribution assembles the packages; do not hide a second domain ledger
+inside its installer or UI. Prefer an independent package in a suitable
+open product owner, with no reverse dependency into the headless
+Orchestrator core, rather than create another repository merely for this
+one feature. The exact source repository and migration require the existing
+ADR-0007/0008/0080 owners to agree; do not move or copy the admitted slice
+before that handoff.
+
+| Candidate | Expected reliability /10 | Confidence /10 | Complexity /10 | Incremental handwritten production TS | Focused tests TS | Engineer-days |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A: move the entire ProjectManagement into neutral Management now | 6 | 6 | 7 | 2,500–6,000 | 1,500–3,500 | 8–15 |
+| B: reuse one Agent Teams-specific open product-administration package, neutral authority underneath (preferred) | 9 | 8 | 6 | 1,200–3,000 | 1,000–2,500 | 5–10 |
+| C: retain separate implementations for identical managed and standalone project semantics | 5 | 8 | 7 | 3,000–7,000 | 2,000–4,500 | 10–20 |
+| D: collapse external ProductProject and realized Orchestrator scope immediately | 5 | 5 | 9 | 4,000–10,000 | 3,000–6,000 | 15–30 |
+
+Ranges cover adaptation/reuse, owner contract and first integration fixture
+over the existing source, not the already written package, generated code,
+full product UI, production database migration or rollout. They are
+low-to-medium-confidence planning estimates, not measured implementation
+time. B is the current design recommendation, not a superseding ADR.
+If an independent non-Agent Teams consumer demonstrates equivalent project
+lifecycle later, reconsider a truly neutral optional project capability
+with evidence, not a speculative abstraction. If managed and standalone
+lifecycle invariants actually differ, document the distinction before
+sharing semantics. Preserve independent implementation of unrelated
+accepted work.
+
 ## 4. Commands, events, failure and revocation
 
 The receiving feature authorizes its own operation using consumer-owned
