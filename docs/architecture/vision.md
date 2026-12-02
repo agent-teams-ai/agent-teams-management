@@ -198,6 +198,13 @@ Fully Local preserves the protected personal single-owner direction, without
 mandatory enterprise IAM infrastructure. Exact IdP, FGA, role catalog,
 delegation and freshness contracts remain owning decisions.
 
+OpenFGA is an optional server-side adapter beside Management's domain, not
+an imported dependency of its core or client SDK. Deploy the upstream server
+under the installation owner's infrastructure boundary. Product owners own
+their resource/action contributions; composition binds the qualified model
+and store. See [OpenFGA placement](authority-and-product-boundary.md#openfga-placement--adapter-external-engine-and-model-ownership-2026-12-02).
+No separate repository or compulsory FGA process is selected.
+
 ## Deployment and mandatory reuse
 
 | Profile | Shared administration | Commercial capabilities |

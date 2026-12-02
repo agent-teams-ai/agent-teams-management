@@ -33,6 +33,7 @@ and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/d
 - Reconcile any overlapping accepted Platform/Orchestrator ownership before
   implementing that slice. Use explicit successor decisions and migration;
   preserve independent accepted work and historical ADRs.
+- OpenFGA is an optional infrastructure adapter, not a Management domain dependency or a compulsory process. Use the official SDK and upstream server; preserve provider-neutral public contracts, product-owned resource semantics and qualified composition. See [OpenFGA placement](docs/architecture/authority-and-product-boundary.md#openfga-placement--adapter-external-engine-and-model-ownership-2026-12-02). Do not create another IAM repository or preemptively split provider mechanics.
 - Keep replaceable Authority Provider ports and owner-local business
   invariants; no mandatory global proxy or generic governance engine.
 - Identity owns authentication integration, product authority owns grant

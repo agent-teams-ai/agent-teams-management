@@ -147,6 +147,8 @@ M2 additionally evaluates [modular authorization models and installation composi
 
 The [IAM implementation decision packet](../architecture/authority-and-product-boundary.md#iam-implementation-decision-packet--2026-12-02) refines M1/M2 with the preferred authentication/authority profiles, comparison scores, scoped implementation estimates, two critique passes and ordered S0–S4 falsifying qualification. Follow its existing owner routes; do not implement a new universal IAM service.
 
+M2 shall prove the [optional OpenFGA adapter boundary](../architecture/authority-and-product-boundary.md#openfga-placement--adapter-external-engine-and-model-ownership-2026-12-02): neutral core/SDK without FGA imports, real adapter conformance, external server placement, distinct model/relationship owners, no compulsory provider infrastructure in Fully Local.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently

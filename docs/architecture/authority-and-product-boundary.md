@@ -643,6 +643,79 @@ Primary-source review (2026-12-02): [RFC 9700 OAuth security BCP](https://datatr
 [OpenID AuthZEN 1.0](https://openid.net/specs/authorization-api-1_0-final.html).
 Source inspection is not runtime qualification.
 
+#### OpenFGA placement — adapter, external engine, and model ownership (2026-12-02)
+
+The selected boundary is Management-owned **optional server-side OpenFGA
+integration**, not OpenFGA embedded into the Management domain or a
+mandatory service for every consumer. Confirm this architecture through
+the existing M2 qualification. Exact package names are illustrative;
+do not scaffold empty packages, introduce a second authorization engine
+or create a new repository now.
+
+| Logical boundary | Responsibility |
+| --- | --- |
+| Management domain/application | Administrative organizations, membership, invitations, role assignment, scoped grants, delegation, revocation and canonical lifecycle facts; neutral contracts and consumer-owned ports |
+| Optional relationship authorization adapter (working package name `management-openfga`) | Map admitted neutral/resource-owner facts to relationships, use official `@openfga/sdk`, evaluate checks, handle model/store binding and reconcile projection progress; no grant lifecycle or product policy |
+| Owner-local persistence | Durable canonical facts and publication intent, revision and recovery evidence; the OpenFGA datastore is distinct authority-derived state, not an independent grant writer |
+| OpenFGA server | Unmodified upstream external authorization engine; SaaS or self-hosted installation owner runs/configures it (or admits compatible service); no mandatory OpenFGA deployment in local/simpler profiles |
+| Consuming resource owners | Define business action/resource semantics, contribute typed model fragments and resource lifecycle facts through qualified interfaces, enforce decisions/invariants at the receiving operation |
+| Identity | Verified issuer/session/principal binding, optional global account lifecycle, Keycloak integration; no FGA policy, grant ledger or role-derived authentication |
+| Composition owner | Select qualified adapter and approved model contributors, bind exact compatible model/store/environment, arrange infrastructure, validate before activation |
+
+Dependency direction: the adapter imports the neutral authority contract
+and official SDK. The Management core and public client SDK do not import
+OpenFGA, its tuple types, model DSL, client, or runtime configuration.
+Products consume applicable owner SDKs/ports; only the explicitly selected
+server composition needs the adapter. The browser, desktop renderer,
+mobile and UI Foundation cannot directly administer FGA or acquire its
+credentials. A product can integrate another qualified authority provider
+without forking the grant lifecycle or adopting a compulsory Management
+network service. The minimal local implementation must match its stated
+scope, not claim full ReBAC parity without proof.
+
+Keep product-owned model fragments with their semantic owners; Management
+can own neutral membership/grant fragments and model adapter mechanics.
+The deployment's reviewed composition builds an explicit compatible
+model, records its immutable model ID and store binding, and activates
+it under the relevant authority lifecycle. Native OpenFGA modular models
+help source ownership and assembly; they are not independent runtime
+policy authorities or permission for unreviewed plugin activation.
+Product-owned current resource facts and Management grants each retain
+one canonical writer; projecting both into FGA does not transfer ownership.
+
+Avoid creating a generic SDK wrapper solely to wrap the official SDK.
+If a later independent consumer needs the very same provider-specific
+technical mechanisms without Management, extract that proven narrow
+mechanism into an appropriate neutral owner; no new abstraction/repository
+until actual reuse evidence justifies it. Preserve the replaceable
+authority ports and optional in-process versus remote composition.
+The upstream Go embedding option is not a reason to add Go/FFI or bundle
+a server into TypeScript core.
+
+Comparison: placing the optional adapter beside its owning domain in
+Management (complexity 4/10, expected reliability 9/10, confidence 9/10)
+is preferred to importing OpenFGA from every product (6/6/9), hardwiring it
+into Management core (4/6/9), or preemptively extracting another generic
+authorization repository (7/8/7). Order is complexity/reliability/
+confidence; these are architecture judgments, not test evidence. Adapter
+incremental scope overlaps M2: approximately 700–1,500 handwritten TS
+lines and 500–1,200 focused test lines for the initial official-SDK
+integration and model/store/projection-bound checks, assuming existing
+qualified canonical facts and authority contract; no new graph engine,
+provider service, full grant lifecycle, migration or load qualification.
+
+First discriminator: same neutral capability and domain tests run without
+any FGA package or endpoint; separately install the optional adapter and
+run the common applicable contract tests against an actual OpenFGA server.
+Use two independent consumers with different resource models. Prove
+separate storage ownership, absence of transitive FGA dependency in neutral
+exports, exact model/store binding, safe failure/indeterminate evidence,
+projection lag/revocation and independent restore. Add no speculative
+provider plugin system. Sources: [upstream server and supported SDKs](https://github.com/openfga/openfga),
+[official JS SDK](https://github.com/openfga/js-sdk),
+[native modular models](https://openfga.dev/blog/modular-models-announcement).
+No artifact or deployment qualification is claimed by this document.
+
 #### ProductProject: concrete boundary review of the existing first slice
 
 Source inspection at [Platform main 3fcfb91](https://github.com/agent-teams-ai/agent-teams-platform/tree/3fcfb91afdf6a66967f1130887fe2279af601576/packages/contexts/project-management/src/features/managed-project-scope-admission)
