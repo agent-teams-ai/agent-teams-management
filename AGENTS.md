@@ -15,9 +15,9 @@ and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/d
   qualified neutral presentation mechanisms; keep administration-specific
   UI and headless behavior here. [Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
   consumes these optional surfaces; no product shell or reverse dependency.
-- Follow [BOOTSTRAP](BOOTSTRAP.md) for managed Docs adoption. Never install
-  an ineligible cohort, copy another consumer's receipt or report admission
-  before owner-local and central evidence.
+- Use the portable Docs Protocol and local checks in [BOOTSTRAP](BOOTSTRAP.md).
+  Managed organizational admission remains a separate, optional integration;
+  never copy another consumer's managed receipt or claim unexecuted evidence.
 - No duplicate SaaS/self-hosted common frontend, SDK, logic, modules or
   authority store. One semantic owner per capability. Other applications may
   use only the applicable modules without importing unrelated features.
@@ -52,3 +52,7 @@ and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/d
 Research evidence belongs in Engineering Research; decisions belong to the
 semantic owner. Do not silently change protected branches, accepted decisions,
 dependency pins or qualification status.
+
+<!-- agent-teams-docs:route/v1 begin -->
+Use [.agents/skills/docs-authoring/SKILL.md](.agents/skills/docs-authoring/SKILL.md) for documentation.
+<!-- agent-teams-docs:route/v1 end -->

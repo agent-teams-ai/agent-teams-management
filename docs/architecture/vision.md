@@ -1,3 +1,11 @@
+---
+id: architecture.vision
+type: architecture
+status: proposed
+owner: "management/maintainers"
+summary: Product-neutral administration, authority, and reuse boundaries.
+---
+
 # Management vision and ownership boundaries
 
 **Status:** product direction accepted by the owner on 2026-12-02. Tactical

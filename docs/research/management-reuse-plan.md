@@ -1,3 +1,11 @@
+---
+id: research.management-reuse-plan
+type: study
+status: proposed
+owner: "management/maintainers"
+summary: Research questions and qualification plan for Agent Teams Management.
+---
+
 # Management research and qualification plan
 
 Status: planned, no implementation started. [Vision](../architecture/vision.md)

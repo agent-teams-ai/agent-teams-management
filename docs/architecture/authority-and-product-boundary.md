@@ -1,3 +1,11 @@
+---
+id: architecture.authority-and-product-boundary
+type: architecture
+status: proposed
+owner: "management/maintainers"
+summary: Proposed authority, IAM adapter, and product ownership boundaries.
+---
+
 # Management: authority and product boundary review
 
 Status: **proposed for owner review**, 2026-12-02. The open Management product
