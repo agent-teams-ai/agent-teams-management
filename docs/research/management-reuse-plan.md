@@ -19,6 +19,40 @@ contains the initial M1/M2 ownership proposal, alternatives and critique,
 primary references and concrete qualification candidates. It is a proposal,
 not a tactical admission or a completed spike.
 
+## Product-neutrality and distribution research additions
+
+These are refinements of M1–M6, not a second program or an implementation
+assignment. [The owner direction](../architecture/vision.md#product-neutral-foundation-and-product-distribution)
+is accepted; exact contracts, product assembly owner and evidence remain open.
+
+- **M1/M2:** distinguish reusable common domain behavior from Agent Teams
+  product rules; compare typed resource/action contributions and consumer-owned
+  bindings, not a generic entity/policy engine. Inventory exact package and
+  public dependency edges. Check whether ProductProject is genuinely reusable
+  or product-specific; do not impose it on other applications.
+- **M3/M4:** qualify independently consumable headless SDK/UI modules with
+  selectable features. Compare existing accessible admin shell/layout patterns
+  and UI libraries; reuse Identity, Application Primitives, Sync Foundation,
+  Get Modular and existing extension mechanisms only where qualified. Do not
+  create competing shared infrastructure or a new universal renderer.
+- **M5:** compare a dedicated Agent Teams distribution/composition repository
+  with an existing suitable product owner. Specify shell and module wiring,
+  exact release manifest, install/configuration/upgrade/recovery ownership,
+  Web/Desktop reuse, standalone isolation and SaaS-only composition. Keep
+  product-specific integration out of neutral packages. No repository rename,
+  creation, technology selection or additional supported deployment profile
+  is authorized yet.
+- **M6:** test at least two independently wired Hosts with materially different
+  resource/action models, at least one with no Agent Teams product code. E.g.
+  a project/team-oriented fixture and an independent document/resource app
+  selecting only members/roles. Build and install the same packed artifacts;
+  check dependency closure, scope isolation, grant/revoke, failure/recovery,
+  UI composition with independent shells and the absence of unused product
+  features/services. Agent Teams product adoption later proves its actual
+  SaaS and self-hosted integration under its own gates. Disposable fixture
+  qualification is not real product adoption. Do not migrate Review Router,
+  GetTok or other products merely to prove portability.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently

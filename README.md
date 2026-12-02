@@ -1,14 +1,19 @@
 # Agent Teams Management
 
-Open management and administration layer shared by Agent Teams SaaS and
-independent self-hosted installations.
+Product-neutral, reusable management and administration foundation for
+applications, including Agent Teams SaaS, Agent Teams self-hosted and other
+independent consumers.
 
 ## Product direction
 
-Management provides the common product-administration capabilities that must
-not be duplicated between the commercial Agent Teams Platform and standalone
-deployments. It is a logical product boundary, not a requirement for another
-always-running microservice.
+Management provides independently consumable product-administration
+capabilities, contracts, SDKs and optional UI. Agent Teams is a consumer, not a
+mandatory domain, deployment, identity, or dependency. A consumer selects only
+its required capabilities. Management is a logical capability owner, not a
+requirement for another always-running microservice. See the [product-neutral
+foundation and distribution boundary](docs/architecture/vision.md#product-neutral-foundation-and-product-distribution).
+
+The Agent Teams integration uses the following product boundaries:
 
 - **Platform:** commercial customer relationships, subscriptions, entitlements,
   billing and managed delivery.
@@ -21,8 +26,10 @@ always-running microservice.
 
 Managed and self-hosted compositions should reuse the same open modules,
 contracts, SDKs, headless client logic and compatible administrative UI.
-A configurable self-hosted shell is provided by the target product direction;
-the commercial shell adds only SaaS-specific capabilities.
+A product-owned self-hosted distribution is the intended composition route;
+it assembles the open capabilities and product adapters into a default
+customizable shell and supported installation. The commercial shell adds
+only SaaS-specific capabilities. Neither shell defines a second authority.
 
 ## Start here
 

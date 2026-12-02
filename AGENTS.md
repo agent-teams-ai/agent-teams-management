@@ -6,8 +6,21 @@ Read [vision](docs/architecture/vision.md) and
 [ecosystem vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md)
 and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#new-repository-bootstrap).
 
+- Product-neutral foundation is the owner direction (2026-12-02). Agent Teams
+  is a consumer, not a dependency. Neutral contracts, domain/application code,
+  published artifacts, admin UI and examples must not require Agent Teams
+  product types, branding, hosted endpoints or business policy. Agent Teams
+  integrations and final product composition belong to the consuming owners.
 - No duplicate SaaS/self-hosted common frontend, SDK, logic, modules or
-  authority store. One semantic owner per capability.
+  authority store. One semantic owner per capability. Other applications may
+  use only the applicable modules without importing unrelated features.
+- Reuse Application Primitives, Identity, Get Modular, Sync Foundation and
+  extension mechanisms only where their existing owner contracts fit. No
+  second module engine, sync system, identity platform, or catch-all toolkit.
+- Qualify portable artifacts in two independently wired consumers with
+  materially different resource models; at least one must need no Agent
+  Teams-specific code. The Agent Teams self-hosted distribution is a product
+  composition candidate, not a dependency of Management.
 - Open Management must not depend on private Platform code, hosted accounts,
   commercial entitlements or SaaS endpoints.
 - Reconcile any overlapping accepted Platform/Orchestrator ownership before

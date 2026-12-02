@@ -7,10 +7,12 @@ not a superseding Platform ADR.
 
 ## Product boundaries
 
-Management is the open administration layer common to the commercial hosted
-product and independent self-hosted installations. Group repositories by
-cohesive semantic responsibility; Product Authority is a Management capability,
-not an extra mandatory repository or service.
+Management is a product-neutral open administration foundation for Agent
+Teams and other independent applications. SaaS and self-hosted reuse the same
+qualified capabilities. Group repositories by cohesive semantic responsibility;
+Product Authority is a Management capability, not an extra mandatory repository
+or service. This owner-selected direction (2026-12-02) extends the earlier
+Agent Teams reuse decision; it changes no accepted tactical owner or contract.
 
 ```mermaid
 flowchart TB
@@ -36,7 +38,7 @@ mutation authority is introduced.
 | --- | --- |
 | Global account and authentication integration | Identity; independently configured IdP for standalone |
 | Common product principals, membership, invitations, access roles, direct grants, bounded delegation and revocation | Management candidates; one configured authority writer per realm |
-| Tenant administration, lifecycle, admission and common project administration | Management candidates; reconcile current Platform and Orchestration Scope ownership before transfer |
+| Tenant administration, lifecycle and coarse admission; optional common project administration | Management candidates; product-specific project preparation stays with the product; reconcile current Platform and Orchestration Scope ownership before transfer |
 | Commercial customer relationships, subscriptions, entitlements, payments integration, managed placement and delivery | Platform |
 | Semantic organizations, departments, Team topology and mixed human/AI participation | Orchestrator |
 | Tasks, Runs, approvals, agent/tool/workspace policy, risk, operational usage and budgets | Orchestrator owning contexts |
@@ -61,6 +63,87 @@ ending A must not revoke B. A standalone customer administers its organization
 without commercial onboarding. Exact standalone membership and project
 administration semantics need research; do not copy the commercial customer
 model blindly.
+
+## Product-neutral foundation and product distribution
+
+The owner selects product neutrality and foundation-first design, not just
+reuse between two Agent Teams shells. Agent Teams is the intended product
+consumer, not the domain on which reusable Management depends. Other projects
+must be able to select only the common features they need without bringing
+agents, tasks, projects, runtime, billing, a global account service or an
+Agent Teams-specific database model into their dependency closure.
+
+| Boundary | Owns | Must not own |
+| --- | --- | --- |
+| Neutral Management | Cohesive common administration semantics: authority-realm principal bindings, explicit membership/invitations, scoped grants/roles/delegation/revocation, applicable administrative owner and tenancy lifecycle, their durable state, SDKs and optional UI | Agent Teams Team/Task/Run/AgentProfile or product-specific project lifecycle, billing, provider execution, product placement, universal policy language |
+| Consumer contract and adapters | Feature-owned action/resource vocabulary, scope bindings, business restrictions, product-specific administration and UI contributions | A second common membership/grant ledger, or a bypass of server-side authorization |
+| Product distribution/composition | Final application, host/route wiring, release compatibility, selected infra, install/update/backup documentation, default admin/Workspace UI shell and configuration | Copies of feature UI, domain state, a duplicate Orchestrator or management implementation |
+
+Management may own a real shared domain where its semantics are genuinely
+the same, not just helpers. A consumer supplies opaque typed resource/scope
+references and the narrowly defined action vocabulary under explicit
+versioned contracts. The common mechanism owns grants and evaluates their
+applicable facts; the consuming product owns resource existence, lifecycle,
+business meaning and operation invariants. Do not export an unbounded
+generic entity/CRUD/policy engine or force every consumer into one tenant,
+project, employee or organization model. Separate independent capabilities
+and qualify their dependency closure. If a feature is Agent Teams-specific,
+keep its implementation/adapter in its product owner or the product
+integration; use a separate public extension only where a real reusable
+boundary is demonstrated.
+
+The existing proposal to move common administrative ownership and potentially
+ProductProject from Platform needs this neutrality filter. A portable
+administrative project feature is optional and only justified by equivalent
+semantics and concrete independent consumers; Agent Teams-specific project
+preparation and Orchestrator scope mapping remain product-owned integration.
+Any actual transfer preserves current invariants, one mutation owner, atomic
+creation, migration and accepted successor ADRs. No universal mandatory
+Project aggregate, no speculative abstraction, and no duplicated owner.
+
+### Product assembly (proposed repository boundary)
+
+Prefer a dedicated open Agent Teams distribution/composition owner, with
+working name `agent-teams-self-hosted` (or a wider product distribution
+repository if the same owner also assembles Fully Local clients). This is a
+proposed boundary/name, not authorization to create or rename a repository.
+Reuse the existing client and deployment-profile decisions before selecting
+the exact path. It owns the supported product shell, Agent Teams-specific
+module wiring, default self-hosted setup, exact compatible release manifest,
+installation, upgrades, and end-to-end product integration. It consumes
+published compatible artifacts from Management, Orchestrator, Runtime and
+applicable independent foundations. It may compose a Web UI and deployment
+templates (server Compose/Kubernetes and native profiles as selected), but
+does not implement those products' domain logic or keep a second frontend
+codebase. Native Fully Local remains separately qualified; no mandatory
+enterprise IAM or cloud fallback.
+
+Commercial Platform composes the same feature-level UI and public client
+packages, adding SaaS billing, customer and managed-service features. A common
+shell mechanism or design system can be shared when renderer/semantics fit;
+keep its owner separate from product-specific navigation, branding, runtime
+privileges and host state. The initial template should be usable with minimal
+configuration; a customer can customize declared contributions without
+forking modules. Get Modular handles applicable composition; Extension
+Foundation and LMU own their qualified extension/update concerns. Management
+must not invent parallel composition, plugin, installation or update systems.
+
+Other products can embed only membership/roles or another cohesive Management
+capability, or compose a separate qualified authority host and admin UI under
+their own trust/storage. Neither adoption style requires the Agent Teams
+distribution, Platform, Orchestrator or Runtime. Examples such as Review
+Router and GetTok are candidate consumers, not an instruction to migrate
+them. Existing independent owner libraries, including
+[Application Primitives](https://github.com/agent-teams-ai/application-primitives),
+[Sync Foundation](https://github.com/agent-teams-ai/sync-foundation),
+[Identity](https://github.com/agent-teams-ai/identity) and
+[Get Modular](https://github.com/agent-teams-ai/get-modular), retain their
+responsibilities; reuse their qualified mechanisms rather than absorb them.
+
+Keep the existing `agent-teams-management` repository identity for now.
+A neutral public name (e.g. `management-foundation`) and namespace may be
+evaluated before first public release. No rename, license selection,
+package identity or frontend technology is decided by this direction.
 
 ## Authentication and authority
 

@@ -7,6 +7,18 @@ and SaaS/self-hosted reuse direction are already owner-selected in
 accepted ADRs, admit packages, select exact wire contracts or authorize a
 production migration. Estimates are provisional. No runtime spike has run.
 
+## Product-neutral scope clarification (2026-12-02)
+
+The later owner direction in [vision](vision.md#product-neutral-foundation-and-product-distribution)
+requires Management to support independent non-Agent Teams consumers. Apply
+that neutrality filter to every proposed move below. In particular,
+ProductProject lifecycle is only an optional common feature candidate if
+matching semantics and independent consumers justify it; Agent Teams-specific
+Orchestrator readiness/placement integration is not part of the neutral
+Management core. The matrix below remains a proposed comparison for the Agent
+Teams integration, not the mandatory model of the generic library. Existing
+accepted ADRs and actual authority remain unchanged.
+
 ## Recommendation
 
 One canonical open implementation of genuinely common administration and
