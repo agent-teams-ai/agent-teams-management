@@ -39,6 +39,8 @@ only SaaS-specific capabilities. Neither shell defines a second authority.
 
 ## Start here
 
+- [Documentation catalog](docs/README.md)
+
 - [Architecture vision and ownership boundaries](docs/architecture/vision.md)
 - [Authority and product boundary review (proposed)](docs/architecture/authority-and-product-boundary.md)
 - [Research and qualification plan](docs/research/management-reuse-plan.md)
