@@ -27,6 +27,7 @@ the commercial shell adds only SaaS-specific capabilities.
 ## Start here
 
 - [Architecture vision and ownership boundaries](docs/architecture/vision.md)
+- [Authority and product boundary review (proposed)](docs/architecture/authority-and-product-boundary.md)
 - [Research and qualification plan](docs/research/management-reuse-plan.md)
 - [Agent instructions](AGENTS.md)
 - [Organization engineering rules](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md)
