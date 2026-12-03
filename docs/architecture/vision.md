@@ -297,9 +297,15 @@ closed Platform. Prefer **one open Agent Teams product owner** with separate
 cohesive product-administration feature and composition/distribution entrypoints,
 rather than create a repository per profile or bury business authority in an
 installer. Working repository name `agent-teams` (or `agent-teams-product`).
-This is a recommendation, not repository creation or a transfer of existing
-authority. If release cadence or access control actually requires a separate
-distribution repository, split it then; no second implementation.
+This is a recommendation for a logical owner, not repository creation or a
+transfer of existing authority. The later [physical placement review](../research/management-reuse-plan.md#product-repository-placement-and-user-entrypoint--2026-12-03)
+compares retaining the selected separate Frontend repository plus an open
+product repo with broadening the still documentation-only Frontend into one
+open Agent Teams product workspace. Prefer the latter if the owner agrees;
+keep the existing repository identities until explicit selection. Both keep
+separate feature/SDK/client/composition boundaries and the independent neutral
+foundations. Split a physical repository later only for demonstrated
+ownership, release, toolchain or trust needs; no duplicate implementation.
 
 A pure standalone Orchestrator remains a separate useful product and does
 not require this Agent Teams application layer. A standalone **Agent Teams

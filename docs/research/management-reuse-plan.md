@@ -189,7 +189,7 @@ judgments, not measured data):
 
 | Product integration owner | Reliability | Confidence | Complexity | Incremental handwritten TS | Engineer-days |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Open Agent Teams product repository with feature + composition packages (preferred) | 9 | 8 | 5 | 1,200–3,000 | 5–10 |
+| Open Agent Teams product logical owner with feature + composition packages (preferred; physical placement compared below) | 9 | 8 | 5 | 1,200–3,000 | 5–10 |
 | Separate product-administration repository plus dedicated distribution repository immediately | 8 | 7 | 7 | 1,700–4,000 | 7–14 |
 | Put shared product administration in Orchestrator's core or generic Management | 6 | 7 | 7 | 2,500–6,000 | 8–15 |
 
@@ -201,6 +201,224 @@ open product feature location and exact handoff is the remaining architecture
 decision; do not create a new repository merely from these estimates. Source
 review and qualification refine the estimates. No specific calendar delivery
 date is claimed.
+
+## Product repository placement and user entrypoint — 2026-12-03
+
+Status: architecture placement recommendation after the owner's request to
+minimize unnecessary repositories. The semantic boundaries and the selected
+Frontend/UI Foundation separation remain in force. Physical placement of
+Agent Teams-specific product integration is an open decision; this review
+does not authorize a repository rename, creation, merge, license change,
+production package or a transfer of the existing Platform authority.
+
+### Source evidence and the real choice
+
+The visible organization repository inventory currently contains 26 named
+repositories (not a count of products or an exhaustive inventory assertion).
+The existing [Frontend main e75f4e5](https://github.com/agent-teams-ai/agent-teams-frontend/tree/e75f4e5fbbc4ed5f2a25bfe29590447d0dbdcc4b)
+has documentation and its portable development-tool manifest but no observed
+production TypeScript/TSX source. The organization profile
+[README](https://github.com/agent-teams-ai/.github/blob/84af4b1c47f30cb58cf42002495819fa5289d57d/profile/README.md)
+is a short product introduction, not yet a role-oriented repository directory.
+No new agent-teams/product/distribution repository was observed in the
+preceding exact-name checks.
+
+The existing [Platform Project Management owner](https://github.com/agent-teams-ai/agent-teams-platform/blob/3fcfb91afdf6a66967f1130887fe2279af601576/docs/domain/contexts/project-management/README.md)
+owns a real ProductProject lifecycle and atomic preparation transaction,
+not just packaging. The intended shared open feature needs its own contracts
+and client SDK. Frontend will consume that SDK, while the product distribution
+will consume the Frontend artifact. If product integration and distribution
+live in a new repository and Frontend remains separate, the repository-level
+dependency graph can look circular even when the package graph is a valid
+DAG. The concrete risk is coupled release publication and CI, not an
+assertion that a source import cycle exists today.
+
+Do not equate semantic ownership, package/public API, repository,
+process, trust boundary, deployment and release. The product lifecycle
+and client feature/UI remain separately owned capabilities whether
+co-located or not. A repository is justified by distinct product mission,
+real independent consumers/maintainers, incompatible trust/access/license,
+or demonstrated release/toolchain isolation. Distinct folders, clients,
+adapters, protocols and runtime processes alone do not require distinct
+repositories.
+
+### Physical alternatives
+
+These estimates cover the incremental adaptation of the existing first
+ProjectProject slice, public product contract/SDK and minimum composition
+integration; overlap the preceding ProductProject/ownership estimates.
+No existing production frontend has to be moved. Complexity 10 is hardest;
+reliability and confidence 10 strongest. Values are design judgments, not
+measurements. Handwritten production TS excludes tests, generated code,
+production data migration, full UI/native builds and operations.
+Documentation/link/rename effort is separate.
+
+| Candidate | Reliability | Confidence | Complexity | Incremental TS LOC | Engineer-days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A. Keep agent-teams-frontend; add open agent-teams for product lifecycle and assembly | 9 | 8 | 6 | 1,500–3,800 | 6–12 |
+| B. Use one open Agent Teams product workspace, preferably broaden/rename the still documentation-only Frontend repository | 9 | 9 | 5 | 1,200–3,000 | 5–10 |
+| C. Put the product feature in an optional Orchestrator package, keep assembly elsewhere | 7 | 7 | 7 | 1,800–4,500 | 7–14 |
+| D. Recast current Platform as open product and split commercial SaaS into another owner | 8 | 6 | 8 | 1,800–4,500 | 8–15 |
+
+B is the preferred physical arrangement **if the owner agrees to broaden the
+previously chosen Frontend repository**. Keep A as an equally legitimate
+semantic architecture when a separate Frontend repository is deliberately
+desired (e.g. independent release/trust/toolchain ownership). B avoids an
+extra repository and cross-repo product-SDK/frontend release coordination
+without reducing foundation neutrality. Neither requires a global product
+version for every package. A thin installer alone is insufficient because
+it does not solve the existing shared product-lifecycle owner problem.
+Putting shared product lifecycle into generic Management would violate
+neutrality. Moving it into the Orchestrator core would conflate desired
+product lifecycle with realized orchestration scope. C is possible only
+as an independent outer product package, and is less clear for users.
+D disrupts an already admitted owner and the intended commercial boundary.
+A single repository containing all neutral foundations and all products is
+not recommended; their independent consumers and release/trust boundaries
+are real. Do not choose a new build system merely to use a monorepo.
+
+For B, prefer the plain name `agent-teams` within the existing organization
+as the canonical **product** entrypoint, rather than a second ambiguous
+`agent-teams-product` beside it. Rename/broadening is a proposal only.
+Review public links, open work, existing repository ID/registration,
+package identities, CI and redirects before changing it. Keep the existing
+`agent-teams-frontend` physical boundary unchanged until explicit owner
+selection; no new repository or move now.
+
+### Package graph and growth guardrails
+
+Illustrative responsibility graph, not a mandated directory/package scaffold.
+Names and exact package count remain subject to FMS and actual first-slice
+admission. Create only boundaries that have real code and independent
+consumption.
+
+```mermaid
+flowchart TD
+  Shell["Web / Desktop / Mobile shells"] --> ProductUI["Shared Agent Teams feature UI"]
+  ProductUI --> ProductSDK["Product lifecycle SDK"]
+  ProductSDK --> Contract["Product lifecycle public contract"]
+  Lifecycle["Product lifecycle feature"] --> Contract
+  Lifecycle --> OwnerPorts["Consumer-owned ports / approved owner contracts"]
+  ProductUI --> NeutralUI["Management UI and UI Foundation"]
+  Install["Open product assembly and release manifest"] --> Shell
+  Install --> Lifecycle
+  SaaS["Commercial Platform composition"] --> ProductUI
+  SaaS --> Lifecycle
+```
+
+- Application entrypoints and assembly are dependency leaves. Library and
+  contract packages must never import application shells, installers,
+  private Platform or server-only adapters. Public client SDKs must not
+  transitively pull PostgreSQL, OpenFGA, server credentials or runtime
+  privilege. Backend entrypoints remain independently useful and headless.
+- Preserve existing Foundation/FMS boundary rules, separate independently
+  consumed contracts/implementation, and actual owner SDKs. A shared
+  workspace does not authorize private imports or a shared database.
+  Qualify packed exports outside workspace links.
+- One coherent product source workspace does not require a single release
+  cadence: Web/Desktop/Mobile are independently built targets with actual
+  target qualification; product contract/SDK and feature artifacts may
+  evolve independently. Distribution pins exact compatible artifacts
+  and owns installation, upgrade and recovery evidence. No global
+  ecosystem version lock, new registry or mandatory deployment topology.
+- If A is selected, explicitly publish compatible lower-level contracts
+  and SDK first, Frontend next, then assemble the product from already
+  compatible immutable artifacts. A distribution's dependency on Frontend
+  is not permission for Frontend to import distribution or its backend
+  implementation. Prove package DAG and independent mixed-version
+  installation; do not make every product/SDK/UI change require simultaneous
+  cross-repo release. The same compatibility requirement applies to B.
+- An actual owner handoff from Platform preserves the existing atomic
+  project/denied admission/receipt/process/outbox boundary, stable identities,
+  accepted readiness/retirement semantics and current authority. Until then
+  Platform remains the actual owner. Do not create the competing state/store
+  or break the independent Orchestrator. The release root is not another
+  authority for ProductProject, subscription, tenant, Run or runtime effect.
+- Keep scoped/affected checks and native target-specific CI under existing
+  engineering tooling. Full product E2E belongs to a real joined release
+  composition, not every neutral library PR. No new CI bypass or universal
+  monorepo framework. Separate the repository later if real evidence shows
+  incompatible access/trust/license, toolchain or independently owned release
+  needs; preserve public package contracts so extraction does not require a
+  rewrite. Avoid speculative split/merge cycles.
+
+### User and developer discovery
+
+The user installs **Agent Teams**, not a list of architecture repositories.
+The open product root should eventually own the single primary README,
+quickstart, supported downloads/releases, self-hosted installation,
+server/desktop/mobile compatibility, upgrades, operator recovery, product
+issue triage and links to the actual feature/library owners. No supported
+installation, license or release is implied now. Keep SaaS subscription
+and hosted service delivery distinct, with the same public product
+identity and open common modules. No additional user-facing repository per
+platform, custom portal or package registry needed.
+
+Use the existing GitHub organization profile as the public directory,
+grouped by audience instead of chronological repo creation:
+1. Product: the actual supported entrypoint (once selected), Frontend,
+   Orchestrator and Runtime with explicitly different meanings.
+2. Reusable foundations: Management, UI Foundation, Identity, Get Modular,
+   Sync Foundation, Application Primitives, Extension Foundation and LMU,
+   with links to their own READMEs and applicable maturity.
+3. Engineering/contributions: Engineering Foundation, Engineering Research,
+   architecture standard and central ecosystem map. Clearly distinguish
+   project/tooling repositories from end-user products.
+
+Use the existing central ecosystem map as canonical responsibility
+navigation; do not maintain a second normative table of version pins or
+an independently synchronized catalog service. Product-facing README
+links point to release-specific supported install routes only when proven.
+Route issues reported by users through the product owner to the real
+module owner; keep one canonical issue, link rather than copy. Each library
+keeps its independent installation/use instructions and consumer examples,
+including unrelated applications without Agent Teams dependencies.
+
+### Two critiques and acceptance discriminators
+
+1. **Development and maintenance:** B reduces cross-repository release
+   and review choreography but could become an unstructured product
+   monolith. Keep distinct feature and shell/assembly boundaries, scoped
+   toolchains and public SDK edges. If an independently maintained
+   native-client program cannot be qualified without repeatedly blocking
+   unrelated product changes, A becomes preferable. A's cost is real
+   coordination, not an inherent code dependency cycle; test an ordinary
+   project API change across both source and released packages before
+   committing to a more expensive split. Neither alternative justifies
+   absorbing independent neutral foundations.
+2. **Security, failure, and user operation:** both alternatives must show
+   that an open client build contains no backend credential/authority code
+   or private SaaS dependency, that standalone installation does not
+   require our cloud, and that update/rollback with pending work does not
+   revive permissions or duplicate effects. Compare explicit artifact and
+   trust boundaries rather than assume repo visibility gives security.
+   Keep genuine license/open artifact closure, old-client/new-server
+   semantics and source-of-truth ownership; do not put the authority
+   model in frontend just because source is co-located. The joined journey
+   above remains the acceptance route for IAM/revocation, restore, update
+   and deployment. Test actual installed artifacts, not an architecture
+   diagram.
+
+Primary reference review (2026-12-03):
+[Backstage architecture overview](https://backstage.io/docs/overview/architecture-overview/)
+and [project structure](https://backstage.io/docs/contribute/project-structure/)
+show the distinction between composition entrypoints, shared libraries and
+separately consumable frontend/backend packages within one project.
+[Turborepo package types](https://v2-8-11.turborepo.dev/docs/core-concepts/package-types)
+illustrates application entrypoints as graph leaves rather than dependencies.
+[Kubernetes code organization](https://v1-34.docs.kubernetes.io/blog/2024/04/11/sig-architecture-code-spotlight-2024/)
+shows separate module consumption does not necessarily require separate
+canonical authoring repositories, but its publishing bot and large-scale
+staging model are not proposed for Agent Teams. These are structural
+comparators, not stack adoption or measured fit.
+
+The owner decision needed is narrowly physical: retain the already chosen
+separate Frontend repo and create an open product repo (A), or broaden the
+existing Frontend into the single open Agent Teams product workspace (B).
+The common domain, independent libraries and SaaS/self-hosted reuse direction
+do not change. No implementation or rename before selection. Then route the
+exact ProductProject handoff to its owning ADRs and qualify the joined first
+capability. Do not stop unrelated accepted foundation work on this choice.
 
 ## Sequence
 
