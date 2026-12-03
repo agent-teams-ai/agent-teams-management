@@ -54,7 +54,7 @@ personal Fully Local.
 | Tenancy | Management owns the administrative tenant identity, owner binding, lifecycle, coarse external admission and retirement intent. | Orchestrator owns distinct realized OrchestrationTenant identity/binding and admission; AR owns technical scopes. Platform owns managed placement. |
 | Platform Identity | Management owns common authority-realm principal binding, eligibility and historical authorship, reusing qualified Identity mechanisms. Exact existing PlatformPrincipal migration is a decision. | Identity owns global AccountId, authentication bindings and lifecycle. Platform may own genuinely commercial contact/profile data but no second product-principal registry with the same purpose. Orchestrator's own stable authorship reference remains distinct. |
 | Access and Authority | Management owns common organization membership, invitations, explicit scoped grants, role assignments, delegation, revocation and decision evidence. | Each product owns its action vocabulary, operation-specific invariants, approvals and resource facts. Platform-only commercial capabilities remain Platform policy. |
-| Project Management | Prefer one common ProductProject identity, tenant binding, desired lifecycle, product admission, retirement intent and owner-local preparation process if shared semantics are proven. Reconcile the current admitted managed-project-scope-admission feature and atomic commit before moving any state or code. | Platform owns commercial restrictions and managed deployment/placement intent. Orchestrator owns stable realized OrchestrationProject, its own admission/runtime bindings, lifecycle/disposition and Work/Run. No third project registry or readiness authority. |
+| Project Management | Preferred candidate: one open Agent Teams-specific product-administration feature (not the neutral Management core), shared by managed and standalone where lifecycle semantics match. Preserve one ProductProject identity and the existing owner-local lifecycle/preparation transaction; see the later source-based comparison. | Platform owns commercial restrictions and managed deployment/placement intent. Orchestrator owns stable realized OrchestrationProject, its own admission/runtime bindings, lifecycle/disposition and Work/Run. No third project registry or readiness authority. |
 | Commercial Access | Platform: agreements, subscriptions, entitlements, restrictions; GetTok/payments integration under their own contracts. | Orchestrator usage metering, accounting and operational budgets/reservations stay operational. A plan is not a role or permission. |
 | Deployment Management | Platform: managed delivery, placement/release policy, desired installation plans and commercial fleet management. | Customer-local installation operation authority stays with its existing owner; standalone host provides lifecycle/health/configuration via qualified deployment mechanisms. Management may present admin status but does not become an installer, fleet manager or runtime supervisor. |
 
@@ -71,18 +71,17 @@ calls. Explicitly map stable IDs, bindings, revisions, tombstones, receipts,
 outbox, in-flight intents, replay, restore and rollback; verify one writer
 throughout cutover. No forced global migration of unrelated products.
 
-The project boundary needs a specific comparison: (A) common ProductProject
-lifecycle in Management with preparation owned by the lifecycle feature and
-managed placement restrictions through Platform ports; (B) retain separate
-external authority implementations over shared mechanisms when semantics
-really differ; (C) collapse ProductProject into Orchestrator's realized
-scope only by explicitly superseding the current independent lifecycle
-decisions. Prefer A provisionally because standalone and SaaS need the same
-administrative operation. Preserve ADR-0007/0008's denied initial state,
-durable command/intent/outbox commit and terminal composite Orchestrator
-readiness proof plus current authority. No circular readiness. If the common
-lifecycle does not fit, retain B with demonstrated distinct invariants rather
-than introduce a third writer. C is not a shortcut for reducing entities.
+The earlier provisional preference to put ProductProject lifecycle in
+Management is superseded as a proposal by the later
+[source-based comparison](#productproject-concrete-boundary-review-of-the-existing-first-slice)
+and the [convergence review](vision.md#cross-product-architecture-convergence-review--2026-12-03).
+Prefer one open Agent Teams-specific product-administration feature, with
+neutral authority mechanisms underneath. No actual owner transfer follows.
+Preserve ADR-0007/0008's denied initial state, durable command/intent/outbox
+commit and terminal composite Orchestrator readiness plus current authority.
+No circular readiness, third registry, or duplicate writer. Separate
+implementations are justified only by proven different semantics. A truly
+neutral optional project capability needs independent use evidence.
 
 ## 2. Organization, tenant, project and role semantics
 

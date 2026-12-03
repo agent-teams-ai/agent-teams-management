@@ -52,7 +52,7 @@ mutation authority is introduced.
 | Tasks, Runs, approvals, agent/tool/workspace policy, risk, operational usage and budgets | Orchestrator owning contexts |
 | Technical execution, permissions, custody, containment and recovery | Agent Runtime |
 | Common admin UI, headless logic, SDK and contracts | Respective capability owner; Management owns its own administrative surfaces |
-| Shell composition and deployment-specific presentation | Open self-hosted and commercial SaaS shells; exact owner and layout under research |
+| Shell composition and deployment-specific presentation | Agent Teams Frontend owns the common product shell; open product integration/distribution and commercial Platform compose it; exact release owner and layout under research |
 
 Platform ADR-0007 currently accepts seven strategic contexts: Customer
 Ownership, Tenancy, Platform Identity, Access and Authority, Project Management,
@@ -112,10 +112,12 @@ Project aggregate, no speculative abstraction, and no duplicated owner.
 
 ### Product assembly (proposed repository boundary)
 
-Prefer a dedicated open Agent Teams distribution/composition owner, with
-working name `agent-teams-self-hosted` (or a wider product distribution
-repository if the same owner also assembles Fully Local clients). This is a
-proposed boundary/name, not authorization to create or rename a repository.
+Prefer one open Agent Teams product integration and distribution owner,
+with separate product-specific feature packages and thin composition roots.
+The [convergence review](#cross-product-architecture-convergence-review--2026-12-03)
+refines the earlier working name `agent-teams-self-hosted` toward a shared
+product owner, e.g. `agent-teams` or `agent-teams-product`. This is a proposed
+boundary/name, not authorization to create or rename a repository.
 Reuse the existing client and deployment-profile decisions before selecting
 the exact path. It owns default self-hosted setup, exact compatible release
 manifest, deployment wiring, installation, upgrades and product E2E. It
@@ -252,6 +254,153 @@ commercial shell, private packages or SaaS credentials/endpoints. Reuse Web and
 Desktop presentation where compatible and headless behavior/contracts for
 Mobile where appropriate. Evaluate existing UI and accessibility primitives;
 no universal renderer or custom plugin framework by default.
+
+## Cross-product architecture convergence review — 2026-12-03
+
+Status: consolidated owner-selected strategic direction plus reviewed candidate
+refinements. This is not a claim of implemented, qualified or superseding
+tactical contracts. The existing
+[organization ecosystem vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md)
+and [evolution-readiness guide](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/evolution-readiness.md)
+remain the organization-level routes. This section closes ambiguities at the
+Management/product/frontend composition seam; do not create another global
+architecture standard or repeat the existing
+[decade-scale follow-through](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md).
+
+### Consolidated target and the missing product-integration owner
+
+The selected direction is independently consumable foundations, one semantic
+owner and one authority for each fact, public contracts and composition at
+the consuming host. Avoid both a monolith and mandatory distributed services.
+A repository boundary is not a process, an availability dependency or an
+authorization boundary. Optional means a capability/implementation is not
+needed for a particular profile; it never means a required permission check
+may be omitted or fail open.
+
+| Boundary | Owns | Must not depend on / own |
+| --- | --- | --- |
+| UI Foundation | Neutral reusable interactions, accessibility, tokens and renderer-compatible primitives | Any product domain, auth provider or backend SDK |
+| Identity | Authentication and provider-neutral account/binding mechanisms; independently deployable account service where selected | Membership/grant or commercial authority; compulsory hosted accounts for standalone |
+| Management | Neutral scoped administration, membership/grant lifecycle, optional server-side OpenFGA adapter and admin UI/SDK | Agent Teams-specific ProductProject preparation, Orchestrator/Runtime internals, private Platform, product shell |
+| Orchestrator | Semantic organization, collaboration, Work/Run and operational policy, realized orchestration scope; consumer-owned replaceable authority ports | A mandatory commercial or Management service, product identity/grant ledger, UI renderer |
+| Runtime | Technical execution, permission/custody, fencing and physical outcome | Human membership, commercial or orchestration business policy |
+| Frontend | Common Agent Teams feature UI, Web/Desktop/Mobile shells and target-bound client state | Backend business truth, provider admin credentials, private Platform dependencies |
+| Open Agent Teams product integration/distribution (recommended new logical owner; repository name not yet accepted) | Product-specific shared lifecycle and integration modules, typed cross-product adapters, product composition, compatible distribution release and end-to-end journey | Neutral foundation implementation, duplicated Orchestrator/Runtime state, SaaS-only business policy |
+| Platform | Commercial account/agreement, entitlements, managed placement, hosted infrastructure and SaaS-only UI | A second open product lifecycle or shared admin/frontend implementation |
+
+The earlier preference for a thin self-hosted distribution remains valid for
+the installer/release composition itself. Source review of Platform's
+ProductProject slice reveals a distinct need: Agent Teams-specific product
+administration that is required by both hosted and standalone compositions.
+It is not a generic Management capability and cannot live exclusively in
+closed Platform. Prefer **one open Agent Teams product owner** with separate
+cohesive product-administration feature and composition/distribution entrypoints,
+rather than create a repository per profile or bury business authority in an
+installer. Working repository name `agent-teams` (or `agent-teams-product`).
+This is a recommendation, not repository creation or a transfer of existing
+authority. If release cadence or access control actually requires a separate
+distribution repository, split it then; no second implementation.
+
+A pure standalone Orchestrator remains a separate useful product and does
+not require this Agent Teams application layer. A standalone **Agent Teams
+product** is a composition that includes the common product lifecycle,
+Frontend and the selected applicable backend modules. Distinguish the two
+in UX, documentation and package dependency closure. Do not require all
+independent consumers of Management to adopt the Agent Teams composition.
+
+Preserve the current accepted Platform ADR-0007/0008 and Orchestrator ADR-0080
+until reviewed successor decisions identify the single ProductProject owner.
+Keep the existing atomic project/denied admission/receipt/process/outbox
+commit, stable IDs, explicit readiness and retirement evidence together.
+Move the cohesive capability only after compatible mapping, ownership transfer
+and conformance are agreed. Do not scaffold a competing registry now.
+See the [source-based comparison](authority-and-product-boundary.md#productproject-concrete-boundary-review-of-the-existing-first-slice).
+
+### Critical convergence checks (delta to existing owner plans)
+
+| Priority | Risk / required invariant | Owner and next falsifier |
+| --- | --- | --- |
+| P0 | Cross-product lifecycle gap: no common open ProductProject owner yet; do not copy Platform's admitted slice into Management or the distribution | Platform/Orchestrator owners + open product integration candidate; preserve atomic creation, idempotent replay, independent local realized scope and composite readiness; prove same common product package in managed and standalone |
+| P0 | Adapter choice vs authority continuity: same hostname, model version, revision number or valid login is not proof of same authority incarnation. No automatic switch to another authority on outage | Identity D3/D8, OD-012, Management; separate issuer changes, implementation/replica changes, realm/store/model binding and actual authority transfer; freeze affected new admission on unresolved continuity |
+| P0 | Authorization consistency across independent owners: current resource life/epoch and grant evidence must match at the actual receiving operation, not just at UI or ingress. A revoked grant is not a runtime stop receipt | Management M2, Orchestrator ADR-0079/0080, Runtime; real delayed projection, revoke/regrant, lost reply, actor/target binding, restored state and late effect scenarios; product owns admission and cutoff |
+| P0 | Tenant isolation at all disclosure paths: list/count/search/realtime, memory/retrieval, exports and cached/offline data, not merely mutations | Existing OD-012/019 and Sync Foundation/feature owners; application checks and qualified scoped persistence defense in depth; no data to browser/model before authorization; close affected streams and invalidate scoped projections |
+| P0 | One independently usable artifact is not one mandatory installation; provider-specific code, renderer types and managed commercial packages must not enter neutral closure | M1–M6, frontend/UI owners; pack/install without workspace links into two different consumers; no hosted network for standalone/local qualification; prove supported renderer and authority choices separately |
+| P0 | Upgrade compatibility is semantic and operational, not only semver or TypeScript types | Product distribution + existing SDK/LMU/GM/Extension Foundation owners; exact compatible release composition; old client/new server and supported inverse, pending commands/outbox, rollback without reviving revoked or erased state; no fleet-wide lock |
+| P1 | Common UI must not require one native renderer, nor grow into a second plugin framework | Frontend/UI Foundation/LMU; start with real dialog/form and protected admin flow, Web + compatible Desktop first; native Mobile headless/transport separately; explicit bounded typed UI contributions, host controls trust |
+| P1 | Operator-facing usability: desired versus observed/applicable settings, partial readiness, unavailable authority and unknown operation outcomes must remain distinct | Owner SDK and product shell; one actionable status view per owner fact, stable typed outcomes and safe recovery; no global mutable Settings or audit truth |
+| P1 | Portability of data and install: public source is not a complete self-hosted offering. Explicit licensing, supported exact release, dependency/license closure, backup/restore and upgrade ownership | Actual product distribution and library release owners; choose licenses before production publication, test public-only installation and restore; no claim of current license or supported deployment |
+
+Existing architecture already explicitly addresses most of these invariants:
+OD-012's 18 selected IAM directions, ADR-0079/0080's authority/cutoff and
+scope/disposition boundaries, product/owner idempotent operations, and
+Central evolution readiness. The audit does **not** establish that the
+current implementation is broken in all these places, nor that these
+invariants are already demonstrated. The specific current ownership
+inconsistency and unassigned assembly owner are documented deltas; other
+rows are acceptance risks to close within the existing owner routes.
+
+### Two critical reviews and growth strategy
+
+1. **Architecture/DX:** a dedicated product integration owner avoids leaking
+   Agent Teams resource types into Management or building separate SaaS and
+   standalone lifecycle implementations. Conversely it can become a catch-all
+   if it absorbs neutral mechanisms, collaboration or commercial policy.
+   Keep its first feature narrow, separate feature packages from assembly,
+   use real public contracts, and preserve independently useful products.
+   Do not establish an abstract global admin API, compulsory service mesh,
+   plugin DSL or universal frontend renderer. A shared package for actual
+   common semantics is better than multiple wrappers; a process boundary
+   requires real isolation, lifecycle or load justification.
+2. **Security/failure/evolution:** a replaceable provider must not silently
+   replace logical authority; OpenFGA consistency is only within its own
+   store, PostgreSQL RLS is not a complete application isolation guarantee
+   (including privileged/table-owner access), offline edits cannot authorize
+   themselves, and a deployment receipt is not a proof of all owner
+   readiness. Specify receiving-side semantics and preserve exact effect
+   identity, scoped invalidation, receipt continuity and independent update
+   compatibility. Start bounded: one supported server composition and one
+   minimal personal local profile as already planned; add scale/cells,
+   enterprise SSO/custom roles, alternate providers, and live replacement
+   only after the relevant profile has measured needs and conformance.
+   Do not add a 100k-agent scale promise from an architecture diagram.
+
+Primary external references checked 2026-12-03:
+[OpenFGA query consistency](https://openfga.dev/blog/query-consistency-options-announcement)
+(cache bypass is not external projection continuity);
+[PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+(privileged and owner exceptions matter);
+[Backstage frontend architecture](https://backstage.io/docs/frontend-system/architecture/)
+(shell wires features; useful reference, not an adoption or replacement for GM).
+Existing Research and owner decisions retain the broader source-backed
+comparisons; this review does not claim executed product or competitor tests.
+
+### Evidence and next sequence
+
+Inspected main source snapshots: Central
+[84af4b1](https://github.com/agent-teams-ai/.github/tree/84af4b1c47f30cb58cf42002495819fa5289d57d),
+Platform [3fcfb91](https://github.com/agent-teams-ai/agent-teams-platform/tree/3fcfb91afdf6a66967f1130887fe2279af601576),
+Orchestrator [a66e4da](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/a66e4da133044c835217fa7f573d8df6f860f2ad),
+Runtime [2e4d132](https://github.com/agent-teams-ai/agent-runtime/tree/2e4d132ada51aaaf6a8e6c62e7b9f29408d88acb),
+Identity [09ab944](https://github.com/agent-teams-ai/identity/tree/09ab9443ea5e12416000c7f4e3d68b21fe459e55),
+Management [54e0713](https://github.com/agent-teams-ai/agent-teams-management/tree/54e0713926dfa166eb1046e9c3d5619ef782f13e),
+Frontend [724e452](https://github.com/agent-teams-ai/agent-teams-frontend/tree/724e4527f31b2ee83cce7ab1388d4680d57acf40),
+UI Foundation [dae72ad](https://github.com/agent-teams-ai/ui-foundation/tree/dae72ad999321b6a68c497c388ac4b247a0a1cf0).
+Review is of selected owner documents, interfaces and repository trees,
+not an exhaustive code audit. All three new repos at those revisions have
+portable Docs Protocol 0.7.1 and successful main Documentation runs
+([Management](https://github.com/agent-teams-ai/agent-teams-management/actions/runs/46974651767),
+[Frontend](https://github.com/agent-teams-ai/agent-teams-frontend/actions/runs/46974630238),
+[UI Foundation](https://github.com/agent-teams-ai/ui-foundation/actions/runs/46974617400)).
+No production TS/TSX source observed in those three trees. Docs success
+does not qualify production code, IAM, native rendering or managed adoption.
+
+Prioritize the [joined first capability](../research/management-reuse-plan.md#joined-first-product-journey--2026-12-03)
+through existing M1–M6 and owner decisions. Independently qualify real
+foundations first, but do not make the first useful product path wait for
+all possible foundations or all target/platform combinations. Stop adding
+research layers where an actual bounded fixture can falsify the remaining
+claim. No new global gate, blanket migration, production implementation,
+repository creation or license selection is authorized by this record.
 
 ## Research and reconciliation
 

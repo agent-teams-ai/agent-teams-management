@@ -30,6 +30,7 @@ and [repository bootstrap](https://github.com/agent-teams-ai/.github/blob/main/d
   composition candidate, not a dependency of Management.
 - Open Management must not depend on private Platform code, hosted accounts,
   commercial entitlements or SaaS endpoints.
+- Follow the [cross-product convergence review](docs/architecture/vision.md#cross-product-architecture-convergence-review--2026-12-03) and [joined first product journey](docs/research/management-reuse-plan.md#joined-first-product-journey--2026-12-03). Keep Agent Teams-specific project lifecycle outside neutral Management; the existing Platform owner remains authoritative until a reviewed handoff. Do not create a new distribution/authority registry or block unrelated work on speculative profiles.
 - Reconcile any overlapping accepted Platform/Orchestrator ownership before
   implementing that slice. Use explicit successor decisions and migration;
   preserve independent accepted work and historical ADRs.

@@ -157,6 +157,51 @@ The [IAM implementation decision packet](../architecture/authority-and-product-b
 
 M2 shall prove the [optional OpenFGA adapter boundary](../architecture/authority-and-product-boundary.md#openfga-placement--adapter-external-engine-and-model-ownership-2026-12-02): neutral core/SDK without FGA imports, real adapter conformance, external server placement, distinct model/relationship owners, no compulsory provider infrastructure in Fully Local.
 
+## Joined first product journey — 2026-12-03
+
+See the [convergence review](../architecture/vision.md#cross-product-architecture-convergence-review--2026-12-03).
+This is a refinement of M1–M6 and existing S0–S4, not another program.
+Do not wait for every future UI, SDK, plugin, deployment and scalability
+profile. Parallelize the independently useful foundation slices and join
+them at the first real product boundary. No fake implementation or
+production-readiness claim from documentation CI.
+
+| Step | Owner / smallest useful evidence | Stop criterion |
+| --- | --- | --- |
+| 0. Close ownership | Management + Platform/Orchestrator ADR owners: decide open Agent Teams product-integration feature location, identity/tenant mapping and common ProductProject lifecycle; explicitly retain existing admitted Platform ownership until a reviewed handoff | One current and one intended writer per fact; no cyclic source or readiness edge; no duplicated lifecycle |
+| 1. Neutral authority | Management M1/M2, Identity and appropriate provider adapters: one organization/tenant, invite, fixed scoped role, protected resource read/mutation and revoke in two independently wired consumers | Same packed common artifact; independent trust; at least one unrelated consumer; real selected persistence and FGA profile; neutral closure without FGA dependency; deny/indeterminate failures and safe local owner profile |
+| 2. Neutral UI + product client | UI Foundation first real accessible form/dialog; Management functional member/role feature consumes it; Frontend composes the same feature with owner SDK in two Web hosts | No duplicate form/business validation owner, no private imports; explicit target switch, local preference vs server setting, accessible behavior; no forced Mobile renderer or bespoke plugin framework |
+| 3. Joined Agent Teams path | Open product lifecycle feature, Orchestrator scope, Runtime, Frontend and SaaS/standalone composition: create project, reach composite readiness, authorize one bounded real Run, display durable outcomes; revoke during work | Same open product and UI capabilities where semantics match, independently wired hosts; explicit owner receipts, no new admission on revoked basis, actual containment/reconciliation evidence, independent autonomous Run and no cloud dependency for standalone |
+| 4. Evolution | Upgrade one applicable common artifact/owner with pending command and old supported client; restore one affected owner and reconcile; test selected offline draft vs protected operation | Compatible behavior, stable command identity, no duplicate effect or resurrected permission/data, truthful unsupported/pending outcomes; exact release manifest and real operator instructions |
+
+The first neutral fixture does not need paid model calls, a complete agent
+team, enterprise federation, every UI primitive, multi-region or 100k
+agents. Later Agent Teams integration must qualify actual backend/Runtime
+effects and target profiles. Only introduce dependencies and mechanisms
+that the first accepted capability really needs. Keep existing FMS,
+Foundation, native and required CI; the portable documentation workflow is
+not a global runtime admission dependency.
+
+For remaining architecture options, use the existing IAM and ProductProject
+comparisons, plus this scoped choice of repository ownership (complexity
+10 hardest, reliability/confidence 10 strongest; comparative planning
+judgments, not measured data):
+
+| Product integration owner | Reliability | Confidence | Complexity | Incremental handwritten TS | Engineer-days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Open Agent Teams product repository with feature + composition packages (preferred) | 9 | 8 | 5 | 1,200–3,000 | 5–10 |
+| Separate product-administration repository plus dedicated distribution repository immediately | 8 | 7 | 7 | 1,700–4,000 | 7–14 |
+| Put shared product administration in Orchestrator's core or generic Management | 6 | 7 | 7 | 2,500–6,000 | 8–15 |
+
+Estimates reuse the existing admitted first Platform slice and its ports;
+exclude tests, migration of live data, generated code, full product UI,
+packaging across all native platforms and production operations. They overlap
+the ProductProject comparison, not additional sums. Owner agreement on the
+open product feature location and exact handoff is the remaining architecture
+decision; do not create a new repository merely from these estimates. Source
+review and qualification refine the estimates. No specific calendar delivery
+date is claimed.
+
 ## Sequence
 
 M1 establishes owner boundaries first. M2, M3 and M4 may research concurrently
