@@ -460,3 +460,9 @@ No production implementation, licensing selection, extra compulsory
 microservice, generic policy engine, universal renderer, shared business
 database, new global plugin registry or legacy migration in this research
 assignment. Preserve existing release and security gates.
+
+## Paradev implementation reference (2026-12-02; advisory)
+
+[Central source-pinned research dossier](https://github.com/agent-teams-ai/engineering-research/blob/bac02d07ee3bce3a0b4b2efd318ce0510c9597e7/docs/competitors/competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) (PD-04–06, PD-09, PD-11, PD-15/16). Study remote host lifecycle, installation and environment placement, operational visibility and scoped administration as external examples. Compare the joined first product journey and the existing product-neutral Management/Platform boundaries; do not import Paradev product semantics, hosted dependencies or a second authority/installation registry.
+
+Reference only: inspected source and documented claims, no executed competitor benchmark or adoption. Reconcile current owner evidence, existing contracts and counterexamples before considering a change; no new implementation is authorized by this link.
