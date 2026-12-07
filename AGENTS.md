@@ -1,5 +1,9 @@
 # Agent navigation and hard boundaries
 
+**Live-update-first:** before applicable module design, implementation or review,
+read the [organization rule and maintained executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here).
+Check their current source, contracts and qualification before using them.
+
 Read [vision](docs/architecture/vision.md) and
 [research plan](docs/research/management-reuse-plan.md), then the central
 [Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md),
